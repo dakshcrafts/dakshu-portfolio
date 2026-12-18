@@ -1,322 +1,190 @@
 /**
- * Interactive Desktop GUI Simulations & Live Mockups
+ * Source-Accurate Interactive Preview for dakshcrafts/Payment-Foam
+ *
+ * Reproduces the exact HTML5 structure (Payment_Foam.html) and CSS styling
+ * (payment.css) inside an isolated iframe srcdoc so styles never leak and native
+ * HTML5 validation works identically to the repository.
  */
 
+export const PAYMENT_FOAM_SRCDOC = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Form — Payment-Foam</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      margin: 10px 12px;
+      font-size: clamp(13px, 2.2vw, 15px);
+      padding: 2px;
+      background: #ffffff;
+      color: #111111;
+    }
+    .container {
+      background-color: #f2f2f2;
+      padding: 8px 16px 16px 16px;
+      border: 1px solid lightgray;
+      border-radius: 4px;
+      max-width: 100%;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin: 6px 0 10px 0;
+      font-family: inherit;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      background-color: #fff;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+    }
+    fieldset p {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 16px 4px 0;
+    }
+    .main_heading {
+      text-align: center;
+      margin: 10px 0 12px;
+    }
+    input[type="submit"] {
+      background-color: #0004ffc2;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      font-size: large;
+      font-family: inherit;
+      margin-top: 6px;
+    }
+    input[type="submit"]:hover {
+      background-color: #4caf84;
+    }
+    .repo-note {
+      font-size: 12px;
+      color: #555;
+      background: #e9e9e9;
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin: 6px 0 12px;
+    }
+    .preview-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: #e7f6ec;
+      border: 1px solid #4caf84;
+      color: #14532d;
+      font-size: 13px;
+    }
+    .preview-feedback.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form id="payment-foam-form">
+      <h1 class="main_heading">Payment Form</h1>
+      <hr>
+      <h2>Contact Information</h2>
+      <p>Name: <input required type="text" name="name" placeholder="Daksh Sharma"></p>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <p>Male <input required type="radio" name="gender" id="Male" value="Male"></p>
+        <p>Female <input required type="radio" name="gender" id="Female" value="Female"></p>
+        <p>Other <input required type="radio" name="gender" id="Other" value="Other"></p>
+      </fieldset>
+
+      <p>Address:<textarea name="address" id="address" rows="4" cols="40" placeholder="Enter Your Address"></textarea></p>
+      <p>Email: <input required type="email" name="email" placeholder="dakshsharma5280@gmail.com" id="email"></p>
+      <p>Pincode <input required type="number" name="pincode" placeholder="123456" id="pincode"></p>
+
+      <hr>
+      <h2>Payment Information</h2>
+      <p>Accepted Cards</p>
+      <p class="repo-note">Visa · RuPay · MasterCard (Original repo references local <code>work/*.jpg</code> card icons not uploaded to GitHub.)</p>
+
+      <p>Crad Type:
+        <select required name="card_type" id="card_type">
+          <option value="">--Slect A Card Type--</option>
+          <option value="Visa">Visa</option>
+          <option value="Rupe">Rupe</option>
+          <option value="MasterCard">MasterCard</option>
+        </select>
+      </p>
+
+      <p>Card Number: <input required type="number" name="card_number" placeholder="1111-2222-3333-4444" id="card_number"></p>
+      <p>Expiration Date: <input required type="date" name="exp_date" id="exp_date"></p>
+      <p>CVV: <input required type="password" name="cvv" placeholder="123" id="cvv"></p>
+
+      <input type="submit" value="Pay Now">
+      <div id="preview-feedback" class="preview-feedback" role="status"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('payment-foam-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var box = document.getElementById('preview-feedback');
+      var name = this.elements['name'].value;
+      var cardType = this.elements['card_type'].value;
+      box.textContent = 'HTML5 validation passed for ' + name + ' (' + cardType + '). Static Payment-Foam replica — no payment processing is connected.';
+      box.classList.add('is-visible');
+    });
+  </script>
+</body>
+</html>`;
+
 export function initProjectMockups(soundEngine) {
-  initMedicineReminderMockup(soundEngine);
-  initImageToolkitMockup(soundEngine);
-  initEncryptionMockup(soundEngine);
-  initResultAnalyzerMockup(soundEngine);
-  initPaymentFormMockup(soundEngine);
-}
+  const expandBtn = document.getElementById('expand-payment-foam-btn');
+  const modal = document.getElementById('payment-modal');
+  const closeBtn = document.getElementById('payment-modal-close');
+  const modalFrame = document.getElementById('payment-modal-iframe');
 
-// 1. Medicine Reminder Interactive Engine
-function initMedicineReminderMockup(soundEngine) {
-  const container = document.querySelector('#mockup-medicine');
-  if (!container) return;
+  if (!expandBtn || !modal || !closeBtn || !modalFrame) return;
 
-  const pillCards = container.querySelectorAll('.pill-card');
-  const statusCount = container.querySelector('.pill-taken-count');
-  const testAlarmBtn = container.querySelector('.alarm-test-btn');
-  const alarmPopup = document.querySelector('#medicine-alarm-modal');
-  const alarmDismissBtn = document.querySelector('#alarm-dismiss-btn');
-  const alarmTakeBtn = document.querySelector('#alarm-take-btn');
+  let lastTrigger = null;
 
-  function updateCount() {
-    const taken = container.querySelectorAll('.pill-card.is-taken').length;
-    const total = pillCards.length;
-    if (statusCount) {
-      statusCount.textContent = `${taken}/${total} Taken Today`;
-    }
+  function close() {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
   }
 
-  pillCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const isTaken = card.classList.toggle('is-taken');
-      const badge = card.querySelector('.pill-badge');
-      if (isTaken) {
-        badge.textContent = 'TAKEN';
-        badge.className = 'pill-badge badge-taken';
-        soundEngine?.playClick(580);
-      } else {
-        badge.textContent = 'PENDING';
-        badge.className = 'pill-badge badge-pending';
-        soundEngine?.playClick(420);
-      }
-      updateCount();
-    });
+  expandBtn.addEventListener('click', () => {
+    lastTrigger = expandBtn;
+    modalFrame.srcdoc = PAYMENT_FOAM_SRCDOC;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+    soundEngine?.playClick(580);
   });
 
-  if (testAlarmBtn && alarmPopup) {
-    testAlarmBtn.addEventListener('click', () => {
-      alarmPopup.classList.add('is-active');
-      soundEngine?.playAlarm();
-    });
-  }
-
-  if (alarmDismissBtn && alarmPopup) {
-    alarmDismissBtn.addEventListener('click', () => {
-      alarmPopup.classList.remove('is-active');
-      soundEngine?.playClick(300);
-    });
-  }
-
-  if (alarmTakeBtn && alarmPopup) {
-    alarmTakeBtn.addEventListener('click', () => {
-      alarmPopup.classList.remove('is-active');
-      const firstPending = container.querySelector('.pill-card:not(.is-taken)');
-      if (firstPending) {
-        firstPending.classList.add('is-taken');
-        const badge = firstPending.querySelector('.pill-badge');
-        badge.textContent = 'TAKEN';
-        badge.className = 'pill-badge badge-taken';
-        updateCount();
-      }
-      soundEngine?.playClick(750);
-    });
-  }
-}
-
-// 2. Image Processing Toolkit Interactive Engine
-function initImageToolkitMockup(soundEngine) {
-  const container = document.querySelector('#mockup-image-toolkit');
-  if (!container) return;
-
-  const canvasImg = container.querySelector('#interactive-toolkit-image');
-  const sliderBrightness = container.querySelector('#slider-brightness');
-  const sliderContrast = container.querySelector('#slider-contrast');
-  const sliderBlur = container.querySelector('#slider-blur');
-  const filterButtons = container.querySelectorAll('.filter-btn');
-  const btnRotate = container.querySelector('#btn-rotate-img');
-  const btnFlip = container.querySelector('#btn-flip-img');
-  const filterReadout = container.querySelector('#canvas-filter-readout');
-
-  let currentRotation = 0;
-  let currentFlip = 1;
-  let activePreset = 'normal';
-
-  function applyFilters() {
-    const brightness = sliderBrightness ? sliderBrightness.value : 100;
-    const contrast = sliderContrast ? sliderContrast.value : 100;
-    const blur = sliderBlur ? sliderBlur.value : 0;
-
-    let filterString = `brightness(${brightness}%) contrast(${contrast}%) blur(${blur}px)`;
-
-    if (activePreset === 'grayscale') filterString += ' grayscale(100%)';
-    else if (activePreset === 'invert') filterString += ' invert(100%)';
-    else if (activePreset === 'sepia') filterString += ' sepia(90%)';
-    else if (activePreset === 'sharpen') filterString += ' contrast(160%) brightness(110%)';
-
-    if (canvasImg) {
-      canvasImg.style.filter = filterString;
-      canvasImg.style.transform = `rotate(${currentRotation}deg) scaleX(${currentFlip})`;
-    }
-
-    if (filterReadout) {
-      filterReadout.textContent = `B:${brightness}% C:${contrast}% B:${blur}px [${activePreset}]`;
-    }
-  }
-
-  [sliderBrightness, sliderContrast, sliderBlur].forEach((slider) => {
-    if (slider) {
-      slider.addEventListener('input', () => {
-        applyFilters();
-      });
-    }
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
   });
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      activePreset = btn.getAttribute('data-filter') || 'normal';
-      soundEngine?.playClick(500);
-      applyFilters();
-    });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
   });
-
-  if (btnRotate) {
-    btnRotate.addEventListener('click', () => {
-      currentRotation = (currentRotation + 90) % 360;
-      soundEngine?.playClick(620);
-      applyFilters();
-    });
-  }
-
-  if (btnFlip) {
-    btnFlip.addEventListener('click', () => {
-      currentFlip = currentFlip === 1 ? -1 : 1;
-      soundEngine?.playClick(620);
-      applyFilters();
-    });
-  }
-}
-
-// 3. Encryption & Decryption System Interactive Engine
-function initEncryptionMockup(soundEngine) {
-  const container = document.querySelector('#mockup-encryption');
-  if (!container) return;
-
-  const inputText = container.querySelector('#crypto-input-text');
-  const outputStream = container.querySelector('#crypto-output-stream');
-  const shiftSlider = container.querySelector('#crypto-shift-slider');
-  const shiftValDisplay = container.querySelector('#crypto-shift-val');
-  const genOtpBtn = container.querySelector('#crypto-gen-otp-btn');
-  const otpDisplay = container.querySelector('#crypto-otp-code');
-  const hexDisplay = container.querySelector('#crypto-hex-stream');
-
-  function encrypt(text, shift) {
-    let result = '';
-    for (let i = 0; i < text.length; i++) {
-      let code = text.charCodeAt(i);
-      if (code >= 65 && code <= 90) {
-        result += String.fromCharCode(((code - 65 + shift) % 26) + 65);
-      } else if (code >= 97 && code <= 122) {
-        result += String.fromCharCode(((code - 97 + shift) % 26) + 97);
-      } else {
-        result += text[i];
-      }
-    }
-    return result;
-  }
-
-  function updateCrypto() {
-    const text = inputText ? inputText.value : 'SECURE_DAKSHU_SYS';
-    const shift = shiftSlider ? parseInt(shiftSlider.value, 10) : 7;
-    const encrypted = encrypt(text, shift);
-
-    if (outputStream) {
-      outputStream.textContent = encrypted;
-    }
-
-    if (shiftValDisplay) {
-      shiftValDisplay.textContent = `Shift: +${shift}`;
-    }
-
-    if (hexDisplay) {
-      let hex = '';
-      for (let i = 0; i < encrypted.length; i++) {
-        hex += encrypted.charCodeAt(i).toString(16).toUpperCase() + ' ';
-      }
-      hexDisplay.textContent = hex || '44 41 4B 53 48 55';
-    }
-  }
-
-  if (inputText) {
-    inputText.addEventListener('input', () => {
-      soundEngine?.playClick(440);
-      updateCrypto();
-    });
-  }
-
-  if (shiftSlider) {
-    shiftSlider.addEventListener('input', () => {
-      updateCrypto();
-    });
-  }
-
-  if (genOtpBtn && otpDisplay) {
-    genOtpBtn.addEventListener('click', () => {
-      const randomOtp = Math.floor(100000 + Math.random() * 900000);
-      otpDisplay.textContent = randomOtp;
-      soundEngine?.playClick(800);
-    });
-  }
-
-  updateCrypto();
-}
-
-// 4. Student Result Analyzer Interactive Engine
-function initResultAnalyzerMockup(soundEngine) {
-  const container = document.querySelector('#mockup-analyzer');
-  if (!container) return;
-
-  const sliders = container.querySelectorAll('.subject-score-slider');
-  const gpaDisplay = container.querySelector('#analyzer-gpa-val');
-  const pctDisplay = container.querySelector('#analyzer-pct-val');
-  const gradeDisplay = container.querySelector('#analyzer-grade-val');
-
-  function calculateResults() {
-    let total = 0;
-    let count = 0;
-    let max = 0;
-    let min = 100;
-
-    sliders.forEach((slider) => {
-      const val = parseInt(slider.value, 10);
-      total += val;
-      count++;
-      if (val > max) max = val;
-      if (val < min) min = val;
-
-      const subject = slider.getAttribute('data-subject');
-      const barFill = container.querySelector(`.bar-fill-${subject}`);
-      const valSpan = container.querySelector(`.val-${subject}`);
-      if (barFill) barFill.style.height = `${val}%`;
-      if (valSpan) valSpan.textContent = `${val}%`;
-    });
-
-    if (count === 0) return;
-
-    const average = (total / count).toFixed(1);
-    const gpa = (average / 10).toFixed(2);
-
-    let letterGrade = 'A+';
-    if (average < 60) letterGrade = 'C';
-    else if (average < 75) letterGrade = 'B';
-    else if (average < 90) letterGrade = 'A';
-    else letterGrade = 'A+';
-
-    if (gpaDisplay) gpaDisplay.textContent = `${gpa} / 10`;
-    if (pctDisplay) pctDisplay.textContent = `${average}%`;
-    if (gradeDisplay) gradeDisplay.textContent = letterGrade;
-  }
-
-  sliders.forEach((slider) => {
-    slider.addEventListener('input', () => {
-      calculateResults();
-    });
-  });
-
-  calculateResults();
-}
-
-// 5. Payment Form Interface Interactive Engine
-function initPaymentFormMockup(soundEngine) {
-  const container = document.querySelector('#mockup-payment-form');
-  if (!container) return;
-
-  const cardNumInput = container.querySelector('#payment-input-num');
-  const cardNameInput = container.querySelector('#payment-input-name');
-  const cardExpInput = container.querySelector('#payment-input-exp');
-  const cardDisplayNum = container.querySelector('#card-display-number');
-  const cardDisplayName = container.querySelector('#card-display-name');
-  const cardDisplayExp = container.querySelector('#card-display-expiry');
-
-  if (cardNumInput && cardDisplayNum) {
-    cardNumInput.addEventListener('input', (e) => {
-      let val = e.target.value.replace(/\D/g, '').substring(0, 16);
-      val = val.replace(/(\d{4})(?=\d)/g, ' ');
-      e.target.value = val;
-      cardDisplayNum.textContent = val || '•••• •••• •••• 4242';
-      soundEngine?.playClick(450);
-    });
-  }
-
-  if (cardNameInput && cardDisplayName) {
-    cardNameInput.addEventListener('input', (e) => {
-      cardDisplayName.textContent = e.target.value.toUpperCase() || 'DAKSH SHARMA';
-    });
-  }
-
-  if (cardExpInput && cardDisplayExp) {
-    cardExpInput.addEventListener('input', (e) => {
-      let val = e.target.value.replace(/\D/g, '').substring(0, 4);
-      if (val.length >= 3) {
-        val = val.substring(0, 2) + '/' + val.substring(2);
-      }
-      e.target.value = val;
-      cardDisplayExp.textContent = val || '12/28';
-    });
-  }
 }

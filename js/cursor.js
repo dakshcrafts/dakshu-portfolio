@@ -1,75 +1,90 @@
 /**
- * Desktop Custom Magnetic Cursor
- * Smooth 60fps Lerp Tracking & Context Badges
+ * Desktop Custom Cursor
+ * Fine-pointer only; single idle-stopping rAF loop and cached target checks.
  */
 
 export function initCursor() {
-  // Only initialize if device has fine pointer / mouse
-  if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
-    return;
-  }
+  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isTouch || reducedMotion || window.innerWidth <= 1024) return;
 
   const cursorContainer = document.querySelector('.custom-cursor');
-  if (!cursorContainer) return;
-
   const dot = document.querySelector('.custom-cursor-dot');
   const ring = document.querySelector('.custom-cursor-ring');
   const textBadge = document.querySelector('.custom-cursor-text');
+  if (!cursorContainer || !dot || !ring || !textBadge) return;
 
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
   let ringX = mouseX;
   let ringY = mouseY;
-  let isMoving = false;
+  let rafId = null;
+  let activeTarget = null;
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    isMoving = true;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-  });
+  function tick() {
+    ringX += (mouseX - ringX) * 0.24;
+    ringY += (mouseY - ringY) * 0.24;
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
 
-  // Smooth lerp loop for outer ring
-  function render() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-    requestAnimationFrame(render);
+    if (Math.abs(mouseX - ringX) > 0.25 || Math.abs(mouseY - ringY) > 0.25) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      ringX = mouseX;
+      ringY = mouseY;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      rafId = null;
+    }
   }
-  render();
 
-  // Attach hover triggers
-  const interactiveElements = document.querySelectorAll('a, button, input, textarea, select, .pill-card, .filter-btn, .service-row, .repo-mini-card');
-
-  interactiveElements.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      document.body.classList.add('cursor-hover');
-      const cursorText = el.getAttribute('data-cursor');
-      if (cursorText) {
-        document.body.classList.add('cursor-hover-solid');
-        textBadge.textContent = cursorText;
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!cursorContainer.classList.contains('is-visible')) {
+        cursorContainer.classList.add('is-visible');
       }
-    });
-
-    el.addEventListener('mouseleave', () => {
-      document.body.classList.remove('cursor-hover', 'cursor-hover-solid');
-      textBadge.textContent = '';
-    });
-  });
-
-  // Dark background detection for cursor contrast
-  const darkSections = document.querySelectorAll('.section-dark-bg, .site-preloader');
-  const visibleDarkSections = new Set();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visibleDarkSections.add(entry.target);
-        else visibleDarkSections.delete(entry.target);
-      });
-      document.body.classList.toggle('cursor-dark', visibleDarkSections.size > 0);
+      if (!rafId) rafId = requestAnimationFrame(tick);
     },
-    { threshold: 0.2 }
+    { passive: true }
   );
 
-  darkSections.forEach((section) => observer.observe(section));
+  document.addEventListener('mouseleave', () => {
+    cursorContainer.classList.remove('is-visible');
+  });
+
+  const interactiveSelector = 'a, button, input, textarea, select, [data-cursor]';
+
+  document.addEventListener(
+    'pointerover',
+    (e) => {
+      const target = e.target.closest(interactiveSelector);
+      if (!target || target === activeTarget) return;
+      activeTarget = target;
+      document.body.classList.add('cursor-hover');
+      const label = target.getAttribute('data-cursor');
+      if (label) {
+        document.body.classList.add('cursor-hover-solid');
+        textBadge.textContent = label;
+      } else {
+        document.body.classList.remove('cursor-hover-solid');
+        textBadge.textContent = '';
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'pointerout',
+    (e) => {
+      if (!activeTarget) return;
+      const related = e.relatedTarget ? e.relatedTarget.closest?.(interactiveSelector) : null;
+      if (related === activeTarget) return;
+      activeTarget = null;
+      document.body.classList.remove('cursor-hover', 'cursor-hover-solid');
+      textBadge.textContent = '';
+    },
+    { passive: true }
+  );
 }

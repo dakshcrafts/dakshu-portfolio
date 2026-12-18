@@ -1,0 +1,15 @@
+# Secrets & local environment
+.env
+.env.*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Local tooling / caches
+node_modules/
+.cache/
+__pycache__/

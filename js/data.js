@@ -1,174 +1,1144 @@
 /**
- * Central Portfolio Data Store for Daksh Sharma (DAKSHU)
- * 100% Verified Information - Zero Invented Facts
+ * Single Source of Truth — DAKSHU 3.0 Portfolio Content
+ *
+ * Verified against github.com/dakshcrafts, github.com/dakshcrafts/dakshcrafts,
+ * repository source code, and genuine local assets.
+ * See docs/CONTENT_VERIFICATION.md for exact provenance.
  */
 
 export const PORTFOLIO_DATA = {
-  profile: {
-    name: 'Daksh Sharma',
-    brandName: 'DAKSHU',
+  meta: {
+    title: 'DAKSHU — Daksh Sharma | B.Tech CSE Student & Developer',
+    description:
+      'Engineering portfolio of Daksh Sharma (DAKSHU). B.Tech CSE student building practical Python desktop applications, database tools, embedded prototypes, and exploring AI/ML.',
+    portfolioUrl: 'https://dakshu-portfolio.vercel.app',
     githubUsername: 'dakshcrafts',
-    roles: [
-      'Python Developer',
-      'Aspiring AI Engineer',
-      'B.Tech CSE Student'
-    ],
+    githubProfileUrl: 'https://github.com/dakshcrafts',
     location: 'Delhi, India',
     coordinates: '28.6139° N, 77.2090° E',
-    education: 'B.Tech in Computer Science & Engineering (R.D. Engineering College)',
-    motto: 'Learn, Build, Improve, Repeat.',
-    headline: 'BUILDING SOFTWARE. LEARNING AI. CREATING WHAT\'S NEXT.',
-    bio: 'A passionate Python developer and B.Tech CSE student building practical desktop tools, data utilities, and security algorithms while deepening knowledge in Data Structures, Machine Learning, and Artificial Intelligence.',
-    status: 'AVAILABLE FOR OPPORTUNITIES'
+    timezone: 'Asia/Kolkata',
+    ogImage: 'assets/images/projects/finrecon-ai/dashboard-overview.png',
   },
 
-  projects: [],
+  identity: {
+    name: 'Daksh Sharma',
+    brandName: 'DAKSHU',
+    eyebrow: 'B.TECH CSE STUDENT · DEVELOPER',
+    positioning: 'B.Tech CSE Student | Developer',
+    statusLine: 'Learning · Building · Improving',
+    headlineLines: [
+      { text: 'BUILDING WITH CURIOSITY.', accent: false },
+      { text: 'ENGINEERING WITH PURPOSE.', accent: true, accentWord: 'PURPOSE.' },
+    ],
+    tagline: 'Curious by nature. Persistent by choice. Always building.',
+    heroSummary:
+      'B.Tech CSE student building practical desktop software, data utilities, and hackathon prototypes with Python, C, MySQL, and SQLite while exploring AI, Machine Learning, and Data Science.',
+    roles: ['Python Developer', 'B.Tech CSE Student', 'Exploring AI / ML'],
+    motto: 'Learn, Build, Improve, Repeat.',
+    narrative: {
+      lead:
+        'I enjoy understanding how systems work underneath the surface, exploring new ideas, and turning multi-step problems into reliable, practical software.',
+      paragraphs: [
+        'I am a B.Tech Computer Science & Engineering student at R.D. Engineering College in Delhi, India. I learn best by experimenting, building full applications, and iterating past the first draft—paying close attention to edge cases, clean structure, and maintainable logic.',
+        'My public repositories span financial reconciliation tooling (FinRecon AI at ARCHITHON 2026), Tkinter + MySQL desktop apps (Medicine Reminder), NumPy matrix-level image editing (Image Processing Toolkit), Arduino safety robotics (Cave Rover at SIH 2026), and Google Cloud Arcade labs.',
+      ],
+    },
+    education: {
+      degree: 'B.Tech in Computer Science & Engineering',
+      institution: 'R.D. Engineering College',
+      context: 'Delhi, India · AKTU',
+      graduationYear: null,
+    },
+    principles: [
+      {
+        index: '01',
+        title: 'Curiosity & Observation',
+        detail:
+          'Studying how programs, pixel matrices, and relational schemas behave on real inputs instead of treating abstractions as black boxes.',
+      },
+      {
+        index: '02',
+        title: 'Analytical Decomposition',
+        detail:
+          'Separating parsing, validation, core computation, database persistence, and UI layers so every component stays clear.',
+      },
+      {
+        index: '03',
+        title: 'Persistence & Patience',
+        detail:
+          'Iterating beyond first prototypes, debugging edge cases systematically, and strengthening core fundamentals over time.',
+      },
+      {
+        index: '04',
+        title: 'Clear Communication',
+        detail:
+          'Documenting project architecture, setup steps, and design choices clearly for teammates and open-source readers.',
+      },
+    ],
+  },
 
-  githubRepositories: [
+  assets: {
+    portrait: {
+      src: 'assets/images/daksh-portrait.jpg',
+      sourceCard: 'assets/images/developer-id-card.png',
+      sourceUrl: 'https://github.com/dakshcrafts/dakshcrafts/blob/main/assets/developer-id-card.png',
+      alt: 'Daksh Sharma (DAKSHU) — Official Portrait',
+      width: 768,
+      height: 1024,
+    },
+    readmeIdCardAnimated: {
+      src: 'assets/images/animated-id-card.gif',
+      sourceUrl: 'https://github.com/dakshcrafts/dakshcrafts/blob/main/assets/animated-id-card.gif',
+      alt: 'DAKSHU Animated Developer ID Card from GitHub profile README',
+      width: 340,
+      height: 500,
+    },
+    readmeIdCardStatic: {
+      src: 'assets/images/developer-id-card.png',
+      sourceUrl: 'https://github.com/dakshcrafts/dakshcrafts/blob/main/assets/developer-id-card.png',
+      alt: 'DAKSHU Static Developer ID Card from GitHub profile README',
+      width: 340,
+      height: 500,
+    },
+    favicon: 'assets/images/favicon.svg',
+    resume: {
+      available: true,
+      path: 'assets/Daksh_Sharma_Resume.pdf',
+      filename: 'Daksh_Sharma_Resume.pdf',
+      downloadLabel: 'Download Resume (PDF)',
+      viewLabel: 'View Resume',
+    },
+  },
+
+  heroCodeTrace: {
+    filename: 'dakshu/profile.py',
+    lines: [
+      { num: '01', code: 'class DakshSharma:', type: 'keyword' },
+      { num: '02', code: '    alias, github = "DAKSHU", "dakshcrafts"', type: 'string' },
+      { num: '03', code: '    stack = ["Python", "C", "Tkinter", "MySQL", "SQLite"]', type: 'default' },
+      { num: '04', code: '    workflow = ("explore", "decompose", "build", "refine")', type: 'accent' },
+      { num: '05', code: '    exploring = ["DSA", "AI/ML", "Data Science", "Cloud"]', type: 'string' },
+    ],
+  },
+
+  projects: [
     {
-      name: 'medicine-reminder-python',
-      desc: 'Python desktop application to manage medicines and receive timed reminders with MySQL integration.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/medicine-reminder-python'
+      slug: 'finrecon-ai',
+      order: '01',
+      title: 'FinRecon AI',
+      subtitle: 'Intelligent Invoice & Payment Reconciliation Dashboard',
+      repoName: 'FinRecon-AI',
+      repoUrl: 'https://github.com/dakshcrafts/FinRecon-AI',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: true,
+      flagship: true,
+      contextBadge: 'ARCHITHON 2026 · Team Griphers (Team Leader)',
+      summary:
+        'Automated financial reconciliation platform built in Python with Pandas, RapidFuzz, SQLite, OpenPyXL, and ReportLab—matching invoices against bank statements while flagging discrepancies for human review.',
+      tags: ['Python', 'SQLite', 'SQLAlchemy', 'Pandas', 'RapidFuzz', 'OpenPyXL', 'ReportLab', 'Pytest'],
+      mockupId: null,
+      screenshots: [
+        {
+          src: 'assets/images/projects/finrecon-ai/dashboard-overview.png',
+          alt: 'FinRecon AI real-time KPI dashboard overview',
+          caption: 'Dashboard Overview — KPI metrics, aging buckets, and reconciliation progress',
+        },
+        {
+          src: 'assets/images/projects/finrecon-ai/reconciliation-result.png',
+          alt: 'FinRecon AI reconciliation matching results screen',
+          caption: 'Reconciliation Results — multi-signal matching candidates and confidence scores',
+        },
+        {
+          src: 'assets/images/projects/finrecon-ai/mismatch-review.png',
+          alt: 'FinRecon AI mismatch and discrepancy review screen',
+          caption: 'Mismatch Review — flagged duplicates, variances, and exception queue',
+        },
+        {
+          src: 'assets/images/projects/finrecon-ai/reports-export.png',
+          alt: 'FinRecon AI Excel and PDF audit report export screen',
+          caption: 'Reports & Export — styled multi-tab Excel and vector PDF generation',
+        },
+      ],
+      highlights: [
+        'Multi-format ingestion for CSV, Excel (.xlsx/.xls), and PDF invoices (pypdf, PyMuPDF, pytesseract)',
+        'Integer minor-unit (cents) arithmetic to eliminate floating-point rounding drift',
+        'Multi-signal scoring via exact references, RapidFuzz vendor similarity, amount tolerance, and date proximity',
+        'ACID SQLite ledger persistence, exception review queue, and Excel/PDF export with pytest test coverage',
+      ],
+      caseStudy: {
+        overview:
+          'FinRecon AI (GRIPHER) is a financial reconciliation application led by Daksh Sharma (Team Griphers) for ARCHITHON 2026 (PS02). It ingests invoices and bank statements, scores candidate pairs with transparent confidence breakdowns, isolates discrepancies for review, and exports Excel and PDF audit reports.',
+        problem:
+          'Manual spreadsheet reconciliation breaks down on truncated bank narrations, mistyped customer reference codes, partial or split settlements across invoices, and bank debit fees mixed into payment feeds.',
+        approach:
+          'Built a modular Python reconciliation engine backed by an ACID SQLite ledger via SQLAlchemy 2.0 ORM, integer-cent currency normalization, RapidFuzz entity scoring, and automated pytest verification.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'ingest',
+            label: 'Ingest & Segregate',
+            detail: 'Parses CSV, XLSX, and PDF files with alias detection and excludes bank debits from inflow candidates.',
+            tech: 'OpenPyXL · pypdf · PyMuPDF',
+          },
+          {
+            step: '02',
+            id: 'normalize',
+            label: 'Integer-Cent Guard',
+            detail: 'Converts amounts into integer minor units to prevent floating-point drift and blocks cross-currency matches.',
+            tech: 'Python · Pydantic',
+          },
+          {
+            step: '03',
+            id: 'match',
+            label: 'RapidFuzz Scoring',
+            detail: 'Evaluates exact references, token-sort entity similarity, amount proximity, and payment date windows.',
+            tech: 'RapidFuzz · Pandas',
+          },
+          {
+            step: '04',
+            id: 'ledger',
+            label: 'ACID Ledger & Queue',
+            detail: 'Auto-reconciles high-confidence (>=85%) matches in SQLite; routes 60–84% and anomalies to human review.',
+            tech: 'SQLite · SQLAlchemy 2.0',
+          },
+          {
+            step: '05',
+            id: 'export',
+            label: 'Dashboard & Reports',
+            detail: 'Displays reconciliation KPIs and exports styled multi-sheet Excel workbooks and ReportLab vector PDFs.',
+            tech: 'OpenPyXL · ReportLab',
+          },
+        ],
+        features: [
+          'Multi-format ingestion (CSV, Excel, PDF with OCR fallback)',
+          'Credit vs. debit bank feed segregation',
+          'Confidence-scored matching with transparent mathematical justification',
+          'Partial & split payment allocation with overpayment guards',
+          'Anomaly flagging for duplicates, amount variances, and mismatches',
+          'Automated pytest suite covering parsers, reconciliation edge cases, and smoke checks',
+        ],
+        techChoices: [
+          { name: 'Python + SQLite (SQLAlchemy)', reason: 'Modular domain services backed by an embedded ACID ledger.' },
+          { name: 'RapidFuzz + Pandas', reason: 'High-speed fuzzy vendor name matching and tabular normalization.' },
+          { name: 'OpenPyXL + ReportLab', reason: 'Generates multi-sheet audit Excel workbooks and vector PDF statements.' },
+        ],
+        challengesAndLessons: [
+          'Eliminated penny rounding drift by converting all currency arithmetic to integer minor units.',
+          'Segregating bank debit entries early prevented bank charges from generating false match candidates.',
+          'Writing dedicated pytest suites for partial/split settlements and currency guards kept refactoring reliable.',
+        ],
+      },
     },
     {
-      name: 'image-processing-toolkit',
-      desc: 'GUI image processing toolkit built in Python with Tkinter, PIL/Pillow and NumPy.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/image-processing-toolkit'
+      slug: 'payment-form-ui',
+      order: '02',
+      title: 'Payment Form (Payment-Foam)',
+      subtitle: 'Source-Accurate HTML5 & CSS3 Checkout Form Replica',
+      repoName: 'Payment-Foam',
+      repoUrl: 'https://github.com/dakshcrafts/Payment-Foam',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: true,
+      flagship: false,
+      contextBadge: 'Frontend Web · Faithful Repository Preview',
+      summary:
+        'HTML5 (`Payment_Foam.html`) and CSS3 (`payment.css`) payment details form rendered live here with the exact fields, labels, colors, and HTML5 required validation from the repository.',
+      tags: ['HTML5', 'CSS3'],
+      mockupId: 'mockup-payment-form',
+      screenshots: [],
+      highlights: [
+        'Faithfully reproduces Contact Information (`Name`, `Gender`, `Address`, `Email`, `Pincode`) and Payment Information (`Crad Type`, `Card Number`, `Expiration Date`, `CVV`, `Pay Now`)',
+        'Uses original `#f2f2f2` container, Verdana typography, `#0004ffc2` submit button, and `#4caf84` hover state from `payment.css`',
+        'Expandable full-size preview with native HTML5 `required` validation (static demo only — no payment processing)',
+      ],
+      caseStudy: {
+        overview:
+          'Payment-Foam is a frontend web repository implementing a structured two-section payment details page using pure HTML5 (`Payment_Foam.html`) and CSS3 (`payment.css`) without external frameworks.',
+        problem:
+          'Structuring contact and card-entry inputs cleanly with native HTML5 validation and readable field grouping using pure HTML and CSS.',
+        approach:
+          'Grouped Contact Information and Payment Information inside a `.container` block (`#f2f2f2`), applying radio `<fieldset>` controls, native `required` constraints, and full-width submit styling.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'contact',
+            label: 'Contact Information',
+            detail: 'Text input for Name, Gender radio fieldset (Male/Female/Other), Address textarea, Email, and Pincode.',
+            tech: 'HTML5 Semantic Form',
+          },
+          {
+            step: '02',
+            id: 'payment',
+            label: 'Payment Information',
+            detail: 'Card Type select (Visa / Rupe / MasterCard), Card Number, Expiration Date, CVV password input, and Pay Now submit.',
+            tech: 'HTML5 Validation · CSS3',
+          },
+        ],
+        features: [
+          'Exact HTML5 input types (`text`, `radio`, `email`, `number`, `date`, `password`, `select`, `textarea`)',
+          'Native browser `required` constraint validation on form submission',
+          'Full-width submit control transitioning from `#0004ffc2` to `#4caf84` on hover',
+        ],
+        techChoices: [
+          { name: 'HTML5 & CSS3', reason: 'Zero-dependency semantic form markup and styling (`Payment_Foam.html` + `payment.css`).' },
+        ],
+        challengesAndLessons: [
+          'Practicing form field alignment, `<fieldset>` grouping, and native HTML5 validation attributes.',
+        ],
+      },
     },
     {
-      name: 'encryption-decryption-python',
-      desc: 'Encryption and decryption system in Python featuring custom ASCII transforms, OTP verification, and MySQL.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/encryption-decryption-python'
+      slug: 'medicine-reminder',
+      order: '03',
+      title: 'Medicine Reminder',
+      subtitle: 'Desktop Medication Scheduler & Real-Time Alert System',
+      repoName: 'medicine-reminder-python',
+      repoUrl: 'https://github.com/dakshcrafts/medicine-reminder-python',
+      liveDemoUrl: null,
+      videoDemoUrl: 'https://youtube.com/shorts/i1nrDrzErXE',
+      featured: true,
+      flagship: false,
+      contextBadge: 'Desktop GUI · MySQL Persistence',
+      summary:
+        'A Python and Tkinter desktop application backed by MySQL (`login_db`) for user signup/login authentication, dynamic `ttk.Treeview` schedules, and minute-by-minute reminder alerts.',
+      tags: ['Python', 'Tkinter', 'MySQL', 'mysql-connector-python', 'datetime'],
+      mockupId: null,
+      screenshots: [
+        {
+          src: 'assets/images/projects/medicine-reminder/main-page.png',
+          alt: 'Medicine Reminder main dashboard window',
+          caption: 'Main Dashboard — dynamic ttk.Treeview schedule table and controls',
+        },
+        {
+          src: 'assets/images/projects/medicine-reminder/login-page.png',
+          alt: 'Medicine Reminder authentication login screen',
+          caption: 'Authentication — MySQL-backed user login and signup',
+        },
+        {
+          src: 'assets/images/projects/medicine-reminder/add-medicine.png',
+          alt: 'Medicine Reminder add medicine screen',
+          caption: 'Add Medicine — scheduling dosage and target reminder times',
+        },
+        {
+          src: 'assets/images/projects/medicine-reminder/reminder-alert.png',
+          alt: 'Medicine Reminder live alert popup',
+          caption: 'Reminder Alert — real-time dialog triggered on schedule match',
+        },
+      ],
+      highlights: [
+        'User signup and login authentication persisted in MySQL (`users` & `data` tables)',
+        'Auto-refreshing `ttk.Treeview` table with double-click deletion for active schedules',
+        '60-second `datetime` check raising desktop popup alerts when dose times match',
+      ],
+      caseStudy: {
+        overview:
+          'Medicine Reminder (`medicin_reminder.py`) is a Tkinter + MySQL desktop application that lets users register accounts, manage medicine names and reminder times in a dynamic table, and receive real-time alerts.',
+        problem:
+          'Keeping track of daily medication schedules reliably requires persistent per-user storage and automated time-matched desktop alerts.',
+        approach:
+          'Built multi-window Tkinter + `ttk` views wired to MySQL via `mysql-connector-python` and periodic `datetime` checks every minute.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'auth',
+            label: 'MySQL Auth',
+            detail: 'Login and signup screens verify and store user accounts in the `users` table.',
+            tech: 'Tkinter · MySQL',
+          },
+          {
+            step: '02',
+            id: 'crud',
+            label: 'Treeview CRUD',
+            detail: 'Auto-refreshing `ttk.Treeview` displays scheduled medicines and supports double-click deletion.',
+            tech: 'ttk · mysql-connector-python',
+          },
+          {
+            step: '03',
+            id: 'alert',
+            label: 'Minute Alert Loop',
+            detail: 'Compares `datetime` against stored frequencies every 60s to show reminder message boxes.',
+            tech: 'Python datetime · messagebox',
+          },
+        ],
+        features: [
+          'MySQL-backed user registration and login',
+          'Personalized dashboard greeting for logged-in users',
+          'Add medicine and scheduled time entries',
+          'Dynamic table display with double-click delete',
+          'Minute-level reminder polling and popup notifications',
+        ],
+        techChoices: [
+          { name: 'Tkinter & ttk', reason: 'Native desktop GUI with Treeview tabular rendering.' },
+          { name: 'MySQL', reason: 'Persistent relational storage across sessions for per-user schedules.' },
+          { name: 'datetime', reason: 'Timestamp comparison for scheduled reminder triggers.' },
+        ],
+        challengesAndLessons: [
+          'Keeping the Tkinter event loop responsive while checking scheduled times every minute.',
+          'Scoping SQL queries cleanly per authenticated username.',
+        ],
+      },
     },
     {
-      name: 'student-result-analyzer',
-      desc: 'Python utility to process student academic marks, evaluate performance, and generate statistical insights.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/student-result-analyzer'
+      slug: 'image-processing-toolkit',
+      order: '04',
+      title: 'Image Processing Toolkit',
+      subtitle: 'Matrix-Level Desktop Image Editor with Live Preview',
+      repoName: 'image-processing-toolkit',
+      repoUrl: 'https://github.com/dakshcrafts/image-processing-toolkit',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: true,
+      flagship: false,
+      contextBadge: 'Desktop GUI · NumPy Pixel Math',
+      summary:
+        'A dark-themed Python and Tkinter image editor using Pillow (PIL) and NumPy matrix operations for live-preview brightness, contrast, grayscale, inversion, blur, sharpen, and transforms.',
+      tags: ['Python', 'Tkinter', 'Pillow (PIL)', 'NumPy'],
+      mockupId: null,
+      screenshots: [
+        {
+          src: 'assets/images/projects/image-toolkit/home-page.png',
+          alt: 'Image Processing Toolkit home launch screen',
+          caption: 'Home Screen — two-window flow entry into the editor',
+        },
+        {
+          src: 'assets/images/projects/image-toolkit/main-page.png',
+          alt: 'Image Processing Toolkit main editor workspace',
+          caption: 'Main Editor — live image preview, sliders, and transformation controls',
+        },
+      ],
+      highlights: [
+        'Direct NumPy array math (`np.int16` + `np.clip` to `uint8`) for brightness, weighted grayscale, and pixel inversion',
+        'Live-preview contrast, box blur (radius 3), and PIL `ImageEnhance` sharpening',
+        'Geometric tools: custom resize, coordinate crop `(x1, y1, x2, y2)`, 90°/180°/270° rotation, H/V flip, and PNG/JPEG export',
+      ],
+      caseStudy: {
+        overview:
+          'Image Processing Toolkit (`Image Processing Toolkit.py`) is a dark-themed desktop editor built with Python, Tkinter, Pillow, and NumPy to practice image processing at the pixel/matrix level with instant preview.',
+        problem:
+          'Understanding image manipulation requires direct experimentation with RGB matrices, clamping arithmetic, and convolution/enhancement pipelines rather than black-box tools.',
+        approach:
+          'Combined NumPy `uint8`/`int16` array transformations with Pillow `ImageFilter` and `ImageEnhance`, rendered dynamically via `ImageTk.PhotoImage` inside a two-window Tkinter UI.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'io',
+            label: 'File Dialog & Load',
+            detail: 'Opens PNG, JPG, BMP, or WEBP via `filedialog` and preserves the working image buffer.',
+            tech: 'Tkinter · Pillow',
+          },
+          {
+            step: '02',
+            id: 'numpy',
+            label: 'NumPy Matrix Ops',
+            detail: 'Computes `np.clip(matrix + val, 0, 255)`, weighted RGB grayscale, and `255 - pixel` inversion.',
+            tech: 'NumPy · uint8',
+          },
+          {
+            step: '03',
+            id: 'render',
+            label: 'Live Preview & Save',
+            detail: 'Updates `ImageTk.PhotoImage` live on canvas alongside a status bar and PNG/JPEG export.',
+            tech: 'ImageTk · ImageEnhance',
+          },
+        ],
+        features: [
+          'Brightness (-100 to +100) and Contrast (0.1x to 4.0x)',
+          'Weighted RGB grayscale, 255-pixel inversion, box blur, and sharpen',
+          'Resize, coordinate crop, 90°/180°/270° rotate, and horizontal/vertical flip',
+          'Live canvas preview, status readout, and PNG/JPEG export',
+        ],
+        techChoices: [
+          { name: 'NumPy', reason: 'Vectorized pixel matrix transformations with explicit overflow clamping.' },
+          { name: 'Pillow (PIL)', reason: 'Image decoding, ImageEnhance filters, and Tkinter PhotoImage conversion.' },
+          { name: 'Tkinter', reason: 'Custom dark-indigo UI windows and interactive controls.' },
+        ],
+        challengesAndLessons: [
+          'Using signed `np.int16` intermediate arrays before clamping to `0–255` avoided `uint8` wrap-around artifacts.',
+          'Managing a clean two-window flow without destroying the root state.',
+        ],
+      },
     },
     {
-      name: 'Payment-Foam',
-      desc: 'Clean frontend webpage for payment details and checkout form styling.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/Payment-Foam'
+      slug: 'cave-rover-sih2026',
+      order: '05',
+      title: 'Cave Rover (SIH26039)',
+      subtitle: 'Mine Safety & Rescue Robot Hardware Prototype',
+      repoName: 'cave-rover-SIH2026',
+      repoUrl: 'https://github.com/dakshcrafts/cave-rover-SIH2026',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: true,
+      flagship: false,
+      contextBadge: 'Smart India Hackathon 2026 · Team Innovation\'sLife',
+      summary:
+        'Hardware-software rescue rover prototype for SIH 2026 (Problem Statement SIH26039), combining Arduino Uno, ESP32-CAM video streaming, gas/thermal/ultrasonic sensors, and HC-05 Bluetooth telemetry.',
+      tags: ['C++', 'Arduino Uno', 'ESP32-CAM', 'HC-05 Bluetooth', 'MQ-135 Gas', 'HC-SR04', 'L298N'],
+      mockupId: null,
+      screenshots: [
+        {
+          src: 'assets/images/projects/cave-rover/cave-rover-image.jpeg',
+          alt: 'Cave Rover physical hardware chassis with Arduino Uno and L298N motor driver',
+          caption: 'Hardware Build — dual-Arduino chassis, L298N driver, and wired sensors',
+        },
+        {
+          src: 'assets/images/projects/cave-rover/circuit-diagram.jpeg',
+          alt: 'Cave Rover wiring and circuit diagram from repository assets',
+          caption: 'Circuit Diagram — Arduino Uno, L298N motor wiring, HC-05 Bluetooth, and sensor pins',
+        },
+      ],
+      highlights: [
+        'Arduino Uno (`ATmega328P`) firmware driving L298N differential motors and sensor polling',
+        'Multi-sensor safety suite: MQ-135 gas detection, HC-SR04 ultrasonic ranging, and thermal monitoring',
+        'ESP32-CAM (`OV2640`) WiFi live video streaming with IR illumination + HC-05 Bluetooth telemetry',
+      ],
+      caseStudy: {
+        overview:
+          'Cave Rover was engineered by Team Innovation\'sLife for Smart India Hackathon 2026 (`SIH26039`) to scout hazardous underground mines and collapsed tunnels before human rescue entry.',
+        problem:
+          'Rescue personnel entering unstable mines face unseen toxic gas buildup, zero visibility, collision hazards, and fire hotspots.',
+        approach:
+          'Paired an Arduino Uno sensor/motor controller (L298N + MQ-135 + HC-SR04 + thermal sensor) with HC-05 Bluetooth base-station telemetry and an independent ESP32-CAM WiFi video feed.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'sensors',
+            label: 'Sensor Array',
+            detail: 'Reads MQ-135 gas concentration, HC-SR04 obstacle distance, and ambient thermal levels.',
+            tech: 'Arduino Uno · C++',
+          },
+          {
+            step: '02',
+            id: 'drive',
+            label: 'Differential Drive',
+            detail: 'L298N Dual H-Bridge executes forward, reverse, turn, and emergency stop commands.',
+            tech: 'L298N · DC Motors',
+          },
+          {
+            step: '03',
+            id: 'comms',
+            label: 'Dual Wireless Link',
+            detail: 'HC-05 Bluetooth transmits sensor telemetry while ESP32-CAM streams live WiFi video.',
+            tech: 'HC-05 SPP · ESP32-CAM',
+          },
+        ],
+        features: [
+          'Differential drive motor control with emergency stop',
+          'Real-time gas threshold alerts (methane, CO, LPG via MQ sensor)',
+          'Ultrasonic obstacle detection and thermal hotspot monitoring',
+          'Night-vision LED array + ESP32-CAM WiFi video stream',
+        ],
+        techChoices: [
+          { name: 'Arduino Uno (C++)', reason: 'Deterministic GPIO/ADC polling for motors and analog gas/thermal sensors.' },
+          { name: 'ESP32-CAM', reason: 'Offloads WiFi video streaming from the 8-bit ATmega328P microcontroller.' },
+          { name: 'HC-05 Bluetooth', reason: 'Serial command & telemetry link to base-station controller.' },
+        ],
+        challengesAndLessons: [
+          'Separating WiFi video streaming (ESP32-CAM) from motor/sensor control keeps chassis responsiveness predictable.',
+        ],
+      },
     },
     {
-      name: 'dakshcrafts',
-      desc: 'Daksh Sharma GitHub profile configuration and personal overview repository.',
-      isFork: false,
-      url: 'https://github.com/dakshcrafts/dakshcrafts'
+      slug: 'encryption-decryption-python',
+      order: '06',
+      title: 'Encryption & Decryption System',
+      subtitle: 'Custom Substitution, Time-Based ASCII Shift & MySQL OTP Verification',
+      repoName: 'encryption-decryption-python',
+      repoUrl: 'https://github.com/dakshcrafts/encryption-decryption-python',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: false,
+      flagship: false,
+      contextBadge: 'Python · MySQL (`ENDE_SYS`)',
+      summary:
+        'Python cryptographic utility (`ENDE_Generator.py`) implementing custom character mapping, two-half message splitting, time-seeded ASCII shifts, and MySQL-stored OTP validation for decryption.',
+      tags: ['Python', 'MySQL', 'mysql-connector-python', 'datetime', 'random'],
+      mockupId: null,
+      screenshots: [
+        {
+          src: 'assets/images/projects/encryption-decryption/project-crypto-preview.svg',
+          alt: 'Encryption and Decryption System 4-step pipeline diagram from dakshcrafts README',
+          caption: 'Pipeline Diagram — Character Substitution, Two-Half Split, MySQL OTP Vault & Verified Decrypt',
+        },
+      ],
+      highlights: [
+        'Custom character substitution combined with two-half string splitting and ASCII transformations',
+        'Time-derived shift factors (`datetime`) paired with generated verification OTPs',
+        'MySQL (`ENDE_SYS.data`) persistence enforcing OTP lookup before message recovery',
+      ],
+      caseStudy: {
+        overview:
+          'A Python security utility (`ENDE_Generator.py`) exploring reversible multi-stage text encoding, timestamp-derived ASCII shifts, and MySQL-backed OTP verification.',
+        problem:
+          'Demonstrating how multi-step cipher transformations and database-verified one-time tokens restrict unauthorized plaintext recovery.',
+        approach:
+          'Splits input strings into halves, applies character mapping plus timestamp-derived ASCII offsets, and persists a generated OTP alongside frequency metadata in MySQL `ENDE_SYS`.',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'map',
+            label: 'Substitute & Split',
+            detail: 'Applies character mapping and divides the message into two halves.',
+            tech: 'Python String Ops',
+          },
+          {
+            step: '02',
+            id: 'shift',
+            label: 'Time-Based ASCII Shift',
+            detail: 'Modifies character codes using shift offsets derived from timestamp values.',
+            tech: 'datetime · random',
+          },
+          {
+            step: '03',
+            id: 'otp',
+            label: 'MySQL OTP Gate',
+            detail: 'Stores OTP and shift key in MySQL `ENDE_SYS`; decryption validates OTP first.',
+            tech: 'MySQL · mysql-connector',
+          },
+        ],
+        features: [
+          'Custom character substitution and two-half message transformation',
+          'Time-based ASCII modification',
+          'OTP generation and MySQL verification gate for decryption',
+        ],
+        techChoices: [
+          { name: 'Python (`datetime`, `random`)', reason: 'Clean ASCII math and key generation.' },
+          { name: 'MySQL (`ENDE_SYS`)', reason: 'Persists OTP & frequency metadata outside client memory.' },
+        ],
+        challengesAndLessons: [
+          'Ensuring integer index offsets stay reversible across both halves of variable-length input strings.',
+        ],
+      },
     },
     {
-      name: 'github-readme-stats',
-      desc: 'Dynamically generated stats for GitHub readmes (Forked from anuraghazra/github-readme-stats).',
-      isFork: true,
-      url: 'https://github.com/dakshcrafts/github-readme-stats'
-    }
+      slug: 'student-result-analyzer',
+      order: '07',
+      title: 'Student Result Analyzer',
+      subtitle: 'Python CLI Academic Record & JSON Marks Manager',
+      repoName: 'student-result-analyzer',
+      repoUrl: 'https://github.com/dakshcrafts/student-result-analyzer',
+      liveDemoUrl: null,
+      videoDemoUrl: null,
+      featured: false,
+      flagship: false,
+      contextBadge: 'Python CLI · MySQL · JSON · NumPy',
+      summary:
+        'Python CLI tool (`Student-Result-Analyzer.py`) using `json`, `mysql.connector`, and `numpy` to record, query, and update multi-subject student mark records inside MySQL (`student_analyzer`).',
+      tags: ['Python', 'MySQL', 'JSON', 'NumPy'],
+      mockupId: null,
+      screenshots: [],
+      highlights: [
+        'Stores structured 5-subject marks dictionaries serialized as JSON inside MySQL (`student_analyzer.students`)',
+        'Supports adding, querying by field (marks, class, name, full record), and editing student entries via CLI',
+      ],
+      caseStudy: {
+        overview:
+          'A database-backed Python CLI tool (`Student-Result-Analyzer.py`) designed to store and manage student records and subject-wise marks serialized as JSON payloads in MySQL.',
+        problem:
+          'Managing variable subject-mark pairs cleanly in a fixed relational table while enabling quick CLI inspection and edits.',
+        approach:
+          'Serialized per-subject mark dictionaries with Python `json` inside MySQL rows, coupled with interactive menu functions (`add_student`, `view_student`, `edit_student`).',
+        architectureNodes: [
+          {
+            step: '01',
+            id: 'input',
+            label: 'Subject Marks Input',
+            detail: 'Collects student ID, name, class, and 5 subject-score pairs serialized to JSON.',
+            tech: 'Python · json',
+          },
+          {
+            step: '02',
+            id: 'db',
+            label: 'MySQL Record CRUD',
+            detail: 'Inserts, queries, and updates student entries inside `student_analyzer`.',
+            tech: 'mysql-connector-python',
+          },
+        ],
+        features: [
+          'JSON-serialized subject-marks storage in MySQL',
+          'Interactive CLI lookup by student ID',
+          'Field-level record updates (ID, name, class, marks)',
+        ],
+        techChoices: [
+          { name: 'Python + JSON + MySQL', reason: 'Flexible key-value subject scores stored in relational rows.' },
+        ],
+        challengesAndLessons: [
+          'Using parameterized SQL queries (`%s` placeholders) consistently across read and update paths.',
+        ],
+      },
+    },
   ],
 
-  techStack: [
+  skills: [
     {
-      category: 'Core & Languages',
-      tier: 'PRIMARY',
-      items: ['Python', 'C', 'HTML5', 'CSS3', 'JavaScript']
+      name: 'Python',
+      icon: 'assets/skills/python.svg',
+      category: 'Programming Languages',
+      status: 'Used in projects',
+      usedIn: ['FinRecon-AI', 'medicine-reminder-python', 'image-processing-toolkit', 'encryption-decryption-python', 'student-result-analyzer'],
+      evidence: 'Primary language across 6+ public repositories (56.1% owned-repo byte share).',
     },
     {
-      category: 'Libraries & GUI',
-      tier: 'WORKING WITH',
-      items: ['Tkinter', 'NumPy', 'Pillow (PIL)', 'mysql-connector-python']
+      name: 'C',
+      icon: 'assets/skills/c.svg',
+      category: 'Programming Languages',
+      status: 'Used in projects',
+      usedIn: ['Programming-Journey', 'cave-rover-SIH2026'],
+      evidence: 'Core procedural programming & C/C++ Arduino firmware for SIH 2026.',
     },
     {
-      category: 'Database & Storage',
-      tier: 'PRIMARY',
-      items: ['MySQL', 'Relational Schemas', 'SQL Queries']
+      name: 'HTML5',
+      icon: 'assets/skills/html5.svg',
+      category: 'Frontend Technologies',
+      status: 'Used in projects',
+      usedIn: ['Payment-Foam', 'dakshcrafts', 'dakshu-portfolio'],
+      evidence: 'Semantic markup in Payment-Foam (`Payment_Foam.html`), certificates gallery, and portfolio.',
     },
     {
+      name: 'CSS3',
+      icon: 'assets/skills/css3.svg',
+      category: 'Frontend Technologies',
+      status: 'Used in projects',
+      usedIn: ['Payment-Foam', 'dakshcrafts', 'dakshu-portfolio'],
+      evidence: 'Form layout (`payment.css`), responsive grids, and 3D portfolio styling.',
+    },
+    {
+      name: 'Tkinter',
+      icon: 'assets/skills/tkinter.svg',
+      category: 'Desktop Application Development',
+      status: 'Used in projects',
+      usedIn: ['medicine-reminder-python', 'image-processing-toolkit'],
+      evidence: 'Desktop GUI windows, ttk.Treeview schedules, and live image editor canvas.',
+    },
+    {
+      name: 'Pillow (PIL)',
+      icon: null,
+      badgeText: 'PIL',
+      category: 'Desktop Application Development',
+      status: 'Used in projects',
+      usedIn: ['image-processing-toolkit'],
+      evidence: 'Used in `Image Processing Toolkit.py` for image decoding, ImageFilter, ImageEnhance & ImageTk.',
+    },
+    {
+      name: 'MySQL',
+      icon: 'assets/skills/mysql.svg',
+      category: 'Databases',
+      status: 'Used in projects',
+      usedIn: ['medicine-reminder-python', 'encryption-decryption-python', 'student-result-analyzer'],
+      evidence: 'Persistent user auth, medication schedules, OTP vault, and student mark records.',
+    },
+    {
+      name: 'SQLite',
+      icon: 'assets/skills/sqlite.svg',
+      category: 'Databases',
+      status: 'Used in projects',
+      usedIn: ['FinRecon-AI'],
+      evidence: 'ACID financial reconciliation ledger in FinRecon-AI.',
+    },
+    {
+      name: 'NumPy',
+      icon: 'assets/skills/numpy.svg',
+      category: 'Data Science & Scientific Computing',
+      status: 'Used in projects',
+      usedIn: ['image-processing-toolkit', 'student-result-analyzer'],
+      evidence: 'Direct RGB pixel matrix operations (`np.int16`, `np.clip`) and numeric handling.',
+    },
+    {
+      name: 'Pandas',
+      icon: 'assets/skills/pandas.svg',
+      category: 'Data Science & Scientific Computing',
+      status: 'Used in projects',
+      usedIn: ['FinRecon-AI'],
+      evidence: 'Verified in FinRecon-AI `requirements.txt` for invoice & bank feed tabular processing.',
+    },
+    {
+      name: 'Matplotlib',
+      icon: 'assets/skills/matplotlib.svg',
+      category: 'Data Science & Scientific Computing',
+      status: 'Exploring',
+      usedIn: ['dakshcrafts'],
+      evidence: 'Documented in dakshcrafts Data Science skillset for plotting and visual analysis.',
+    },
+    {
+      name: 'Jupyter Notebook',
+      icon: 'assets/skills/jupyter-notebook.svg',
+      category: 'Data Science & Scientific Computing',
+      status: 'Exploring',
+      usedIn: ['dakshcrafts'],
+      evidence: 'Interactive notebook workflow for data science and ML experimentation.',
+    },
+    {
+      name: 'Artificial Intelligence & Machine Learning',
+      icon: null,
+      badgeText: 'AI/ML',
+      category: 'AI/ML Learning',
+      status: 'Currently learning',
+      usedIn: ['FinRecon-AI', 'dakshcrafts'],
+      evidence: 'Active study alongside fuzzy matching workflows in FinRecon AI and Google Cloud labs.',
+    },
+    {
+      name: 'Data Structures & Algorithms',
+      icon: null,
+      badgeText: 'DSA',
+      category: 'AI/ML Learning',
+      status: 'Currently learning',
+      usedIn: ['Programming-Journey', 'dakshcrafts'],
+      evidence: 'Ongoing algorithmic problem-solving practice on LeetCode and GeeksforGeeks.',
+    },
+    {
+      name: 'Git',
+      icon: 'assets/skills/git.svg',
       category: 'Developer Tools',
-      tier: 'PRIMARY',
-      items: ['Git', 'GitHub', 'VS Code', 'Windows Terminal']
+      status: 'Used in projects',
+      usedIn: ['FinRecon-AI', 'cave-rover-SIH2026', 'dakshu-portfolio'],
+      evidence: 'Version control, branching, and repository management across projects.',
     },
     {
-      category: 'Active Learning & Research',
-      tier: 'EXPLORING',
-      items: ['Data Structures & Algorithms', 'Machine Learning', 'Artificial Intelligence']
-    }
+      name: 'GitHub',
+      icon: 'assets/skills/github.svg',
+      category: 'Developer Tools',
+      status: 'Used in projects',
+      usedIn: ['dakshcrafts', 'FinRecon-AI', 'medicine-reminder-python'],
+      evidence: '12 public repositories and automated GitHub Actions stats workflows.',
+    },
+    {
+      name: 'VS Code',
+      icon: 'assets/skills/vscode.svg',
+      category: 'Developer Tools',
+      status: 'Used in projects',
+      usedIn: ['dakshcrafts'],
+      evidence: 'Primary development environment for Python, C, SQL, and web projects.',
+    },
+    {
+      name: 'Google Cloud',
+      icon: 'assets/skills/google-cloud.svg',
+      category: 'Developer Tools',
+      status: 'Currently learning',
+      usedIn: ['dakshcrafts'],
+      evidence: 'Google Cloud Arcade Silver League (4,966 pts · 90 public badges).',
+    },
+    {
+      name: 'Arduino',
+      icon: 'assets/skills/arduino.svg',
+      category: 'Developer Tools',
+      status: 'Used in projects',
+      usedIn: ['cave-rover-SIH2026'],
+      evidence: 'Arduino Uno + ESP32-CAM hardware integration in Cave Rover (SIH26039).',
+    },
   ],
 
-  services: [
+  github: {
+    username: 'dakshcrafts',
+    profileUrl: 'https://github.com/dakshcrafts',
+    verifiedStats: {
+      syncedAt: '2026-12-17 UTC',
+      publicRepos: 12,
+      totalStars: 9,
+      totalForks: 1,
+      followers: 7,
+      contributions1Y: 113,
+      commits1Y: 96,
+      last30Days: 9,
+      peakDay30d: 3,
+      currentStreakDays: 1,
+      longestStreakDays: 5,
+      languages: [
+        { name: 'Python', pct: 56.1, color: '#F16A3B' },
+        { name: 'HTML', pct: 29.8, color: '#E34C26' },
+        { name: 'CSS', pct: 8.3, color: '#56A8F5' },
+        { name: 'Other', pct: 5.8, color: '#9CA3AF' },
+      ],
+      statsSvgs: [
+        { title: '52-Week Contribution Activity', src: 'assets/stats/contribution-activity.svg' },
+        { title: '30-Day Contribution Graph', src: 'assets/stats/contribution-graph.svg' },
+      ],
+    },
+    fallbackRepos: [
+      {
+        name: 'FinRecon-AI',
+        description: 'FinRecon AI – Intelligent Invoice & Payment Reconciliation Dashboard',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/FinRecon-AI',
+        stargazers_count: 4,
+        fork: false,
+        pushed_at: '2026-10-31T04:28:00Z',
+      },
+      {
+        name: 'cave-rover-SIH2026',
+        description: 'Mine Safety & Rescue Robot for Smart India Hackathon 2026 (SIH26039)',
+        language: 'C++',
+        html_url: 'https://github.com/dakshcrafts/cave-rover-SIH2026',
+        stargazers_count: 1,
+        fork: false,
+        pushed_at: '2026-09-10T22:44:02Z',
+      },
+      {
+        name: 'medicine-reminder-python',
+        description: 'A Python program that reminds users to take medicines on time',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/medicine-reminder-python',
+        stargazers_count: 1,
+        fork: false,
+        pushed_at: '2026-08-29T02:35:44Z',
+      },
+      {
+        name: 'image-processing-toolkit',
+        description: 'Dark-themed desktop image editor built with Python, Tkinter, Pillow, and NumPy.',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/image-processing-toolkit',
+        stargazers_count: 1,
+        fork: false,
+        pushed_at: '2026-07-06T06:21:32Z',
+      },
+      {
+        name: 'student-result-analyzer',
+        description: 'Academic marks storage and query tool using Python, JSON, MySQL, and NumPy.',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/student-result-analyzer',
+        stargazers_count: 1,
+        fork: false,
+        pushed_at: '2026-08-28T06:19:26Z',
+      },
+      {
+        name: 'encryption-decryption-python',
+        description: 'A Python-based encryption and decryption system using custom logic and OTP verification',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/encryption-decryption-python',
+        stargazers_count: 0,
+        fork: false,
+        pushed_at: '2026-04-29T17:49:12Z',
+      },
+      {
+        name: 'Programming-Journey',
+        description: 'A collection of programming language programs, beginner projects, and coding practice.',
+        language: 'Python',
+        html_url: 'https://github.com/dakshcrafts/Programming-Journey',
+        stargazers_count: 0,
+        fork: false,
+        pushed_at: '2026-12-16T06:48:05Z',
+      },
+      {
+        name: 'Payment-Foam',
+        description: 'a webpage for payment details',
+        language: 'HTML',
+        html_url: 'https://github.com/dakshcrafts/Payment-Foam',
+        stargazers_count: 0,
+        fork: false,
+        pushed_at: '2026-04-30T16:11:04Z',
+      },
+    ],
+  },
+
+  credentials: [
     {
-      number: '01',
-      title: 'Python Development',
-      desc: 'Crafting modular Python scripts, algorithmic data handlers, backend logic, and structured problem solving.'
+      title: 'OpenAI Academy — AI Foundations',
+      subtitle: 'OpenAI Academy (Accredible)',
+      detail: 'Issued 17 Dec 2026 (Valid through 17 Jun 2027) · Apply AI at Work Pathway · Assessment score >= 80% across AI & LLM fundamentals, prompt writing, context setting, output evaluation & responsible AI use.',
+      linkLabel: 'Verify Credential',
+      url: 'https://oaiacademy.credential.net/87a1d7a8-919f-4719-82dd-ecc1783a9f2a#acc.WPIJG2EO',
+      tag: 'OPENAI BADGE',
     },
     {
-      number: '02',
-      title: 'Desktop Applications',
-      desc: 'Building cross-platform desktop GUI software with Tkinter, event-driven interfaces, and MySQL database backends.'
+      title: 'Google Cloud Arcade — Silver League',
+      subtitle: 'Google Cloud Skills Boost',
+      detail: '4,966 points · 90 public badges (20 Arcade + 70 Skill Badges) across GenAI, AI Agents, BigQuery ML & Cloud Security.',
+      linkLabel: 'Public Profile',
+      url: 'https://www.skills.google/public_profiles/78411933-8e28-4125-ac54-2b99efdd2c50',
+      tag: 'CLOUD LABS',
     },
     {
-      number: '03',
-      title: 'Automation & Tooling',
-      desc: 'Automating repetitive workflows, batch image manipulation, file parsing, and data processing routines.'
+      title: 'AWS Builder Community',
+      subtitle: 'Amazon Web Services',
+      detail: 'Registered builder community member exploring cloud fundamentals and developer tooling (@dakshsharma18).',
+      linkLabel: 'Builder Profile',
+      url: 'https://builder.aws.com/community/@dakshsharma18?tab=badges',
+      tag: 'CLOUD',
     },
     {
-      number: '04',
-      title: 'Secure Data Systems',
-      desc: 'Implementing custom encryption/decryption routines, time-based OTP verification, and relational database integrity.'
+      title: 'LeetCode & GeeksforGeeks Practice',
+      subtitle: 'Competitive & Algorithmic Problem Solving',
+      detail: 'Consistent problem solving across data structures, recursion, arrays, and complexity analysis.',
+      linkLabel: 'LeetCode',
+      url: 'https://leetcode.com/u/fCC352iNqb/',
+      secondaryLabel: 'GeeksforGeeks',
+      secondaryUrl: 'https://www.geeksforgeeks.org/user/dakshupy/',
+      tag: 'DSA',
+    },
+  ],
+
+  certificates: [
+    {
+      id: 'openai-ai-foundations',
+      image: 'assets/certificates/openai-ai-foundations.png',
+      isBadge: true,
+      title: 'AI Foundations — OpenAI Academy',
+      organization: 'OpenAI Academy',
+      event: 'Apply AI at Work Pathway',
+      category: 'BADGE',
+      date: '17 Dec 2026',
+      credentialUrl: 'https://oaiacademy.credential.net/87a1d7a8-919f-4719-82dd-ecc1783a9f2a#acc.WPIJG2EO',
+      alt: 'OpenAI Academy AI Foundations verified credential badge for Daksh Sharma',
     },
     {
-      number: '05',
-      title: 'AI & ML Exploration',
-      desc: 'Developing mathematical and algorithmic foundations in machine learning, NumPy matrix operations, and intelligent systems.'
-    }
+      id: 'sih-2026-internal-round',
+      image: 'assets/certificates/sih-2026-internal-round.jpg',
+      title: 'Smart India Hackathon 2026 — Internal Round',
+      organization: 'R.D. Engineering College · MoE Innovation Cell',
+      event: "Smart India Hackathon 2026 (Team Innovation'sLife)",
+      category: 'HACKATHON',
+      date: '11–12 Sep 2026',
+      alt: 'Smart India Hackathon 2026 Internal Round participation certificate for Daksh Sharma',
+    },
+    {
+      id: 'archithon-syntaxis-2026',
+      image: 'assets/certificates/archithon-syntaxis-2026.jpg',
+      title: 'ARCHITHON — Certificate of Participation',
+      organization: 'R.D. Engineering College',
+      event: 'Syntaxis 2026 · FinRecon AI',
+      category: 'HACKATHON',
+      date: '2026',
+      alt: 'ARCHITHON Syntaxis 2026 Certificate of Participation for Daksh Sharma',
+    },
+    {
+      id: 'syntaxis-2026-coding-contest',
+      image: 'assets/certificates/syntaxis-2026-coding-contest.jpg',
+      title: 'Coding Contest — Certificate of Achievement',
+      organization: 'R.D. Engineering College',
+      event: 'Syntaxis 2026',
+      category: 'ACHIEVEMENT',
+      date: '29 Oct 2026',
+      alt: 'Syntaxis 2026 Coding Contest Certificate of Achievement for Daksh Sharma',
+    },
+    {
+      id: 'syntaxis-2026-ai-trends-workshop',
+      image: 'assets/certificates/syntaxis-2026-ai-trends-workshop.jpg',
+      title: 'Career Guidance on Trends with AI',
+      organization: 'R.D. Engineering College',
+      event: 'Syntaxis 2026 Workshop',
+      category: 'WORKSHOP',
+      date: '2026',
+      alt: 'Career Guidance on Trends with AI Workshop certificate for Daksh Sharma',
+    },
+    {
+      id: 'syntaxis-2026-rhesis-discourse',
+      image: 'assets/certificates/syntaxis-2026-rhesis-discourse.jpg',
+      title: 'RHESIS: Crack Top Product-Based Companies',
+      organization: 'R.D. Engineering College',
+      event: 'Syntaxis 2026 Tech Discourse',
+      category: 'TECH TALK',
+      date: '2026',
+      alt: 'RHESIS Tech Discourse certificate for Daksh Sharma',
+    },
+    {
+      id: 'syntaxis-2026-pantheon-games',
+      image: 'assets/certificates/syntaxis-2026-pantheon-games.jpg',
+      title: 'Pantheon Games — Team NOX eSports',
+      organization: 'R.D. Engineering College',
+      event: 'Syntaxis 2026',
+      category: 'PARTICIPATION',
+      date: '2026',
+      alt: 'Pantheon Games Syntaxis 2026 Certificate of Participation',
+    },
   ],
 
   journey: [
     {
       step: '01',
-      title: 'B.Tech Computer Science',
-      status: 'Current Foundation',
-      desc: 'Enrolled in B.Tech CSE at R.D. Engineering College, building strong computer science and problem-solving foundations.'
+      branch: 'main',
+      status: 'FOUNDATION',
+      stage: 'completed',
+      title: 'B.Tech CSE & Core Programming',
+      desc: 'Building computer science fundamentals across C, Python, discrete logic, and modular software design at R.D. Engineering College.',
     },
     {
       step: '02',
-      title: 'Python Programming',
-      status: 'Core Specialization',
-      desc: 'Developing deep practical competence in Python, object-oriented programming, and functional workflows.'
+      branch: 'feat/desktop-sql',
+      status: 'COMPLETED',
+      stage: 'completed',
+      title: 'Desktop GUIs & MySQL Applications',
+      desc: 'Built Medicine Reminder, Image Processing Toolkit (NumPy/Pillow), Encryption & Decryption OTP System, and Student Result Analyzer.',
     },
     {
       step: '03',
-      title: 'Desktop GUIs & Relational Databases',
-      status: 'Built Practical Apps',
-      desc: 'Engineered full-featured desktop applications with Tkinter wired to persistent MySQL database backends.'
+      branch: 'feat/sih-cave-rover',
+      status: 'SEP 2026',
+      stage: 'completed',
+      title: 'Smart India Hackathon 2026 — Cave Rover',
+      desc: 'Engineered Arduino Uno + ESP32-CAM rescue rover telemetry prototype (SIH26039) with Team Innovation\'sLife.',
     },
     {
       step: '04',
-      title: 'Data Structures & Algorithms',
-      status: 'Active Learning',
-      desc: 'Actively solving algorithmic challenges, mastering trees, graphs, dynamic programming, and complexity analysis.'
+      branch: 'feat/finrecon-ai',
+      status: 'OCT 2026',
+      stage: 'completed',
+      title: 'ARCHITHON 2026 — FinRecon AI',
+      desc: 'Led Team Griphers building an automated invoice & bank statement reconciliation platform using Python, RapidFuzz, Pandas, and SQLite.',
     },
     {
       step: '05',
-      title: 'Machine Learning Fundamentals',
-      status: 'Exploring',
-      desc: 'Exploring statistical learning models, predictive pipelines, and high-performance numeric arrays using NumPy.'
+      branch: 'study/dsa-cloud',
+      status: 'CURRENTLY LEARNING',
+      stage: 'active',
+      title: 'DSA, Cloud Labs & Machine Learning',
+      desc: 'Practicing algorithmic problem-solving on LeetCode/GfG, completing Google Cloud Arcade labs (Silver League), and studying ML & Data Science workflows.',
     },
     {
       step: '06',
-      title: 'Artificial Intelligence & Open Source',
-      status: 'Target & Vision',
-      desc: 'Aspiring to engineer impactful AI systems and contribute actively to global open-source software communities.'
-    }
+      branch: 'next/ai-engineering',
+      status: 'FUTURE GOAL',
+      stage: 'goal',
+      title: 'Production Software & Applied AI',
+      desc: 'Aiming to engineer reliable software and AI-assisted systems while contributing consistently to open-source tooling.',
+    },
   ],
 
-  socials: [
-    { name: 'GitHub', handle: 'dakshcrafts', url: 'https://github.com/dakshcrafts' },
-    { name: 'LinkedIn', handle: 'dakshcrafts', url: 'https://linkedin.com/in/dakshcrafts' },
-    { name: 'Instagram', handle: 'dakshcrafts', url: 'https://instagram.com/dakshcrafts' },
-    { name: 'X / Twitter', handle: 'dakshcrafts', url: 'https://x.com/dakshcrafts' },
-    { name: 'YouTube', handle: '@dakshcrafts', url: 'https://youtube.com/@dakshcrafts' }
-  ]
+  resume: {
+    documentId: 'DKS-RESUME-2026',
+    headline: 'DAKSH SHARMA',
+    roleLine: 'B.Tech CSE Student | Python & Software Developer',
+    location: 'Delhi, India',
+    institution: 'R.D. Engineering College (AKTU)',
+    summary:
+      'Computer Science & Engineering student focused on Python desktop software, relational databases (MySQL & SQLite), scientific array processing (NumPy & Pandas), and hackathon prototypes.',
+    sections: [
+      {
+        label: 'Verified Core Stack',
+        items: ['Python, C, HTML5, CSS3', 'Tkinter, Pillow (PIL), NumPy, Pandas', 'MySQL, SQLite, Git, GitHub, VS Code'],
+      },
+      {
+        label: 'Key Public Projects',
+        items: [
+          'FinRecon AI — Automated Invoice & Payment Reconciliation (ARCHITHON 2026 Team Leader)',
+          'Medicine Reminder — Tkinter + MySQL Medication Scheduler & Real-Time Alerts',
+          'Image Processing Toolkit — Tkinter, Pillow & NumPy Pixel-Level Image Editor',
+          'Cave Rover (SIH26039) — Arduino Uno + ESP32-CAM Mine Rescue Prototype',
+        ],
+      },
+      {
+        label: 'Hackathons & Cloud Credentials',
+        items: [
+          'Smart India Hackathon 2026 Internal Round (Team Innovation\'sLife)',
+          'ARCHITHON & Syntaxis 2026 (Coding Contest Achievement + AI Workshop)',
+          'Google Cloud Arcade Silver League (4,966 pts · 90 Public Badges)',
+        ],
+      },
+    ],
+  },
+
+  contact: {
+    email: 'dakshsharma5280@gmail.com',
+    emailVerified: true,
+    note: 'Composes directly via your default email client (mailto) — zero exposed tokens or unverified form relays.',
+    socials: [
+      { name: 'GitHub', handle: '@dakshcrafts', url: 'https://github.com/dakshcrafts' },
+      { name: 'LinkedIn', handle: 'daksh-sharma', url: 'https://linkedin.com/in/daksh-sharma-86184a405' },
+      { name: 'LeetCode', handle: '@fCC352iNqb', url: 'https://leetcode.com/u/fCC352iNqb/' },
+      { name: 'GeeksforGeeks', handle: '@dakshupy', url: 'https://www.geeksforgeeks.org/user/dakshupy/' },
+      { name: 'Google Cloud', handle: 'Arcade Silver', url: 'https://www.skills.google/public_profiles/78411933-8e28-4125-ac54-2b99efdd2c50' },
+      { name: 'AWS Builder', handle: '@dakshsharma18', url: 'https://builder.aws.com/community/@dakshsharma18?tab=badges' },
+      { name: 'X (Twitter)', handle: '@DakshSharma52', url: 'https://x.com/DakshSharma52' },
+      { name: 'Instagram', handle: '@dakshu.py', url: 'https://www.instagram.com/dakshu.py' },
+      { name: 'YouTube', handle: '@dakshcrafts', url: 'https://youtube.com/@dakshcrafts' },
+    ],
+  },
 };

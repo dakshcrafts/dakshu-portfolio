@@ -1,4 +1,4 @@
-/* Editorial Typography System */
+/* DAKSHU 2.0 Typography System */
 .font-display {
   font-family: var(--font-display);
 }
@@ -11,139 +11,99 @@
   font-family: var(--font-mono);
 }
 
-/* Oversized Editorial Headings */
-.editorial-hero-title {
+.hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7.8vw, 7.6rem);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
+  font-size: clamp(1.72rem, 6.2vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.hero-headline-line {
+  display: block;
+}
+
+.text-ember {
+  color: var(--accent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
-.editorial-section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.8vw, 6.2rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-}
-
-.editorial-section-title.is-inverse {
-  color: var(--text-inverse);
-}
-
-.editorial-huge-watermark {
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 16vw, 15rem);
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-  color: rgba(0, 0, 0, 0.03);
-  user-select: none;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-}
-
-.editorial-huge-watermark.is-inverse {
-  color: rgba(255, 255, 255, 0.035);
-}
-
-/* Section Eyebrow Meta */
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 
-.section-eyebrow.is-inverse {
-  color: var(--text-inverse-muted);
-}
-
-.section-eyebrow .eyebrow-index {
-  color: var(--accent-lime);
+.eyebrow-index {
+  color: var(--accent);
   font-weight: 700;
 }
 
-.section-eyebrow .eyebrow-pip {
-  width: 6px;
-  height: 6px;
+.eyebrow-pip {
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-full);
-  background-color: var(--accent-lime);
+  background-color: var(--accent);
   display: inline-block;
-  box-shadow: 0 0 8px var(--accent-lime);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
-/* Subheadings & Paragraphs */
 .section-lead {
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
   font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
+  line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 680px;
+  max-width: 65ch;
 }
 
-.section-lead.is-inverse {
-  color: var(--text-inverse-muted);
+.prose-body {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 65ch;
 }
 
-.editorial-subhead {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-}
-
-/* Badges & Tags */
 .mono-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.7rem;
   border-radius: var(--radius-full);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  background-color: rgba(0, 0, 0, 0.04);
+  letter-spacing: 0.03em;
+  background-color: var(--bg-elevated);
   color: var(--text-primary);
-  border: 1px solid var(--border-light);
-  transition: all var(--trans-fast);
+  border: 1px solid var(--border-default);
 }
 
-.mono-tag:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-card);
-}
-
-.mono-tag.is-lime {
-  background-color: var(--accent-lime-subtle);
-  border-color: var(--accent-lime-border);
-  color: #0E0E10;
+.mono-tag.is-ember {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
   font-weight: 600;
 }
 
-.mono-tag.is-dark {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: var(--text-inverse);
-}
-
-.mono-tag.is-dark:hover {
-  border-color: var(--accent-lime);
-  color: var(--accent-lime);
+.mono-tag.is-muted {
+  background-color: rgba(237, 235, 230, 0.04);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
 }

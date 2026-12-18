@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DAKSHU — Daksh Sharma | Python Developer &amp; Aspiring AI Engineer</title>
-  <meta name="description" content="Production-grade developer portfolio of Daksh Sharma (DAKSHU). Python Developer, Aspiring AI Engineer, and B.Tech CSE student building practical software.">
+  <title>DAKSHU — Daksh Sharma | B.Tech CSE Student &amp; Developer</title>
+  <meta name="description" content="Personal engineering portfolio of Daksh Sharma (DAKSHU). B.Tech CSE student building practical Python software, desktop applications, embedded systems, and exploring AI/ML.">
+  <meta name="theme-color" content="#090B0F">
+  <link rel="canonical" href="https://dakshu-portfolio.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DAKSHU — Daksh Sharma | B.Tech CSE Student &amp; Developer">
+  <meta property="og:description" content="3D developer portfolio featuring FinRecon AI, Payment-Foam preview, Medicine Reminder, Image Processing Toolkit, Cave Rover, and verified GitHub work.">
+  <meta property="og:url" content="https://dakshu-portfolio.vercel.app/">
+  <meta property="og:image" content="https://dakshu-portfolio.vercel.app/assets/images/projects/finrecon-ai/dashboard-overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DAKSHU — Daksh Sharma | Developer Portfolio">
+  <meta name="twitter:description" content="Python applications, FinRecon AI case study, Payment-Foam preview, and verified GitHub activity.">
 
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
@@ -19,10 +31,15 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Motion Library (GSAP + ScrollTrigger, native hardware scrolling preserved) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Desktop Custom Magnetic Cursor -->
+  <!-- Desktop Custom Cursor (Fine-Pointer Only) -->
   <div class="custom-cursor" aria-hidden="true">
     <div class="custom-cursor-dot"></div>
     <div class="custom-cursor-ring">
@@ -30,729 +47,234 @@
     </div>
   </div>
 
-  <!-- Preloader Screen -->
-  <div class="site-preloader" aria-label="Loading Dakshu Portfolio">
-    <div class="preloader-top">
-      <span>DAKSH SHARMA</span>
-      <span>PORTFOLIO 2026</span>
-    </div>
-    <div class="preloader-center">
-      <h1 class="preloader-brand-title">DAKSHU<span class="lime-dot">.</span></h1>
-    </div>
-    <div class="preloader-bottom">
-      <div class="section-eyebrow is-inverse">
-        <span class="eyebrow-pip"></span>
-        <span>INITIALIZING SYSTEM</span>
-      </div>
-      <div class="preloader-counter">00</div>
-    </div>
-    <div class="preloader-progress-track">
-      <div class="preloader-progress-bar"></div>
-    </div>
-  </div>
-
-  <!-- Site Fixed Navigation -->
+  <!-- Global Fixed Navigation + Scroll Progress -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
         <a href="#hero" class="brand-logo" data-cursor="HOME">
           <span>DAKSHU</span>
-          <span class="brand-dot"></span>
+          <span class="brand-dot" aria-hidden="true"></span>
         </a>
-        <div class="header-status-pill">
-          <span class="eyebrow-pip"></span>
-          <span>DELHI <span class="delhi-live-clock">18:55:00 IST</span></span>
+        <div class="header-status-pill" aria-label="Local time in Delhi, India">
+          <span class="eyebrow-pip" aria-hidden="true"></span>
+          <span>DELHI · <span class="delhi-live-clock">--:-- IST</span></span>
         </div>
       </div>
 
       <nav class="header-nav" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link" data-cursor="ABOUT">About</a>
-        <a href="#work" class="nav-link" data-cursor="WORK">Selected Work</a>
-        <a href="#stack" class="nav-link" data-cursor="STACK">Tech Stack</a>
-        <a href="#services" class="nav-link" data-cursor="BUILD">What I Build</a>
-        <a href="#journey" class="nav-link" data-cursor="JOURNEY">Journey</a>
-        <a href="#contact" class="nav-link" data-cursor="CONTACT">Contact</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#stack" class="nav-link" data-nav="stack">Skills</a>
+        <a href="#work" class="nav-link" data-nav="work">Projects</a>
+        <a href="#github" class="nav-link" data-nav="github">GitHub</a>
+        <a href="#certificates" class="nav-link" data-nav="certificates">Certificates</a>
+        <a href="#journey" class="nav-link" data-nav="journey">Journey</a>
+        <a href="#resume" class="nav-link" data-nav="resume">Resume</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button class="sound-toggle-btn" aria-label="Toggle Audio Feedback" title="Toggle Audio Feedback" data-cursor="AUDIO">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <button type="button" class="icon-btn sound-toggle-btn" aria-label="Enable tactile audio feedback" aria-pressed="false" title="Toggle tactile audio feedback">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
         </button>
 
-        <a href="#contact" class="btn-magnetic btn-primary" data-cursor="TALK">
-          <span>LET'S TALK</span>
-          <span class="btn-icon-circle">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-arrow-diagonal"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </span>
-        </a>
+        <a href="#contact" class="btn btn-ember btn-sm btn-magnetic" data-cursor="TALK">Contact</a>
 
-        <button class="mobile-menu-toggle" aria-label="Open Mobile Navigation">
+        <button type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
-  <!-- Fullscreen Mobile Navigation Drawer -->
-  <div class="mobile-drawer" aria-hidden="true">
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer-header">
       <div class="brand-logo">
         <span>DAKSHU</span>
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
       </div>
-      <button class="mobile-drawer-close" aria-label="Close Mobile Navigation">&times;</button>
+      <button type="button" class="icon-btn mobile-drawer-close" aria-label="Close navigation menu">&times;</button>
     </div>
 
-    <div class="mobile-drawer-links">
-      <a href="#hero" class="mobile-drawer-link">01. Home</a>
-      <a href="#about" class="mobile-drawer-link">02. About</a>
-      <a href="#work" class="mobile-drawer-link">03. Work</a>
-      <a href="#stack" class="mobile-drawer-link">04. Tech Stack</a>
-      <a href="#services" class="mobile-drawer-link">05. What I Build</a>
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation Links">
+      <a href="#hero" class="mobile-drawer-link">00. Home</a>
+      <a href="#about" class="mobile-drawer-link">01. About</a>
+      <a href="#stack" class="mobile-drawer-link">02. Tech Stack</a>
+      <a href="#work" class="mobile-drawer-link">03. Projects</a>
+      <a href="#github" class="mobile-drawer-link">04. GitHub</a>
+      <a href="#certificates" class="mobile-drawer-link">05. Certificates</a>
       <a href="#journey" class="mobile-drawer-link">06. Journey</a>
-      <a href="#contact" class="mobile-drawer-link">07. Contact</a>
-    </div>
+      <a href="#resume" class="mobile-drawer-link">07. Resume</a>
+      <a href="#contact" class="mobile-drawer-link">08. Contact</a>
+    </nav>
 
-    <div class="mobile-drawer-footer">
-      <div class="section-eyebrow is-inverse">
-        <span class="eyebrow-pip"></span>
-        <span>DAKSH SHARMA · DELHI, INDIA</span>
-      </div>
+    <div class="section-eyebrow">
+      <span class="eyebrow-pip" aria-hidden="true"></span>
+      <span>DAKSH SHARMA · DELHI, INDIA</span>
     </div>
   </div>
 
   <main id="main-content">
-
-    <!-- HERO SECTION -->
+    <!-- 00. IMMERSIVE 3D HERO -->
     <section id="hero" class="section-wrapper hero-section">
-      <div class="hero-status-tag reveal-fade-up">
-        <div class="mono-tag is-lime">
-          <span class="eyebrow-pip"></span>
-          <span>AVAILABLE FOR OPPORTUNITIES &amp; COLLABORATION</span>
-        </div>
-      </div>
-
-      <div class="hero-main-content">
-        <div class="hero-title-group reveal-fade-up">
-          <h1 class="editorial-hero-title">BUILDING SOFTWARE.</h1>
-          <h1 class="editorial-hero-title">LEARNING AI.</h1>
-          <h1 class="editorial-hero-title" style="color: var(--text-secondary);">CREATING WHAT'S NEXT.</h1>
-        </div>
-
-        <div class="hero-sub-grid reveal-fade-up">
-          <div class="hero-roles-col">
-            <div class="section-eyebrow" style="margin-bottom: 0.85rem;">
-              <span class="eyebrow-index">[ 00 / IDENTITY ]</span>
-              <span>DAKSH SHARMA · DAKSHU</span>
-            </div>
-            <div class="hero-roles">
-              <span class="mono-tag">Python Developer</span>
-              <span class="mono-tag">Aspiring AI Engineer</span>
-              <span class="mono-tag">B.Tech CSE Student</span>
-            </div>
-          </div>
-
-          <div class="hero-description-block">
-            <p class="section-lead">
-              Engineering practical desktop applications, automation utilities, and security algorithms with Python while actively exploring Machine Learning, Artificial Intelligence, and Data Structures.
-            </p>
-            <div class="hero-actions">
-              <a href="#work" class="btn-magnetic btn-primary" data-cursor="EXPLORE">
-                <span>EXPLORE WORK</span>
-                <span class="btn-icon-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-                </span>
-              </a>
-
-              <a href="https://github.com/dakshcrafts" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-outline" data-cursor="GITHUB">
-                <span>GITHUB PROFILE</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-arrow-diagonal"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-footer-bar reveal-fade-up">
-        <div class="scroll-indicator-pill">
-          <div class="scroll-wheel-icon"></div>
-          <span>SCROLL TO EXPLORE</span>
-        </div>
-        <div>
-          <span>5+ VERIFIED REPOSITORIES</span> &nbsp;·&nbsp; <span>DELHI, IN</span> &nbsp;·&nbsp; <span>B.TECH CSE '26</span>
-        </div>
-      </div>
+      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div id="hero-root" class="hero-grid"></div>
+      <div id="hero-footer-root" class="hero-footer-bar"></div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section-wrapper">
-      <div class="editorial-huge-watermark" style="top: 2rem; right: 0;">ABOUT</div>
-
-      <div class="about-section-container">
-        <!-- Left: Authentic Profile Photo Card -->
-        <div class="about-photo-card reveal-fade-up">
-          <div class="about-image-wrapper">
-            <img src="assets/images/profile.jpg" alt="Daksh Sharma (DAKSHU) Portrait" class="about-profile-image" loading="lazy">
-            <div class="photo-badge-overlay">
-              <span>DAKSH SHARMA</span>
-              <span style="color: var(--accent-lime); font-weight: 700;">DAKSHU</span>
-            </div>
-          </div>
-          <div class="about-photo-meta">
-            <div class="section-eyebrow">
-              <span class="eyebrow-pip"></span>
-              <span>28.6139° N, 77.2090° E · DELHI, INDIA</span>
-            </div>
-            <div class="mono-tag is-lime" style="justify-content: center; margin-top: 0.25rem;">
-              <span>B.TECH CSE · R.D. ENGINEERING COLLEGE</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Editorial Narrative -->
-        <div class="about-story-col">
-          <div class="about-header-group reveal-fade-up">
-            <div class="section-eyebrow">
-              <span class="eyebrow-index">[ 01 / PROFILE ]</span>
-              <span>ABOUT DAKSH SHARMA</span>
-            </div>
-            <h2 class="editorial-section-title">I BUILD PRACTICAL SOFTWARE &amp; EXPLORE INTELLIGENT SYSTEMS.</h2>
-          </div>
-
-          <div class="about-story-paragraphs reveal-fade-up">
-            <p class="section-lead" style="margin-bottom: 1.5rem;">
-              I am a Python developer and B.Tech Computer Science &amp; Engineering student at R.D. Engineering College in Delhi, India. I focus on building dependable software solutions that solve real problems.
-            </p>
-            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
-              My engineering work centers on Python desktop applications, GUI development with Tkinter, relational database architecture using MySQL, automation utilities, and cryptography logic. Every application I design emphasizes clean architecture, modularity, and intuitive user experiences.
-            </p>
-            <p style="color: var(--text-secondary); line-height: 1.7;">
-              I am actively expanding my capabilities in Data Structures &amp; Algorithms, NumPy computational arrays, and Machine Learning theory, aiming to engineer impactful Artificial Intelligence systems.
-            </p>
-          </div>
-
-          <div class="about-quote-card reveal-fade-up">
-            <div class="about-quote-text">“Learn, Build, Improve, Repeat.”</div>
-            <span class="section-eyebrow" style="margin-top: 0.5rem;">— CORE ENGINEERING MOTTO</span>
-          </div>
-
-          <!-- Quick Fact Grid -->
-          <div class="about-grid-metrics reveal-fade-up">
-            <div class="about-metric-tile">
-              <span class="tile-title">Current Academic Status</span>
-              <span class="tile-value">B.Tech CSE @ R.D. Engineering College</span>
-            </div>
-            <div class="about-metric-tile">
-              <span class="tile-title">Core Engineering Focus</span>
-              <span class="tile-value">Python, Desktop GUIs &amp; Database Systems</span>
-            </div>
-            <div class="about-metric-tile">
-              <span class="tile-title">Active Learning Target</span>
-              <span class="tile-value">Data Structures, ML &amp; AI Systems</span>
-            </div>
-            <div class="about-metric-tile">
-              <span class="tile-title">Key Interests</span>
-              <span class="tile-value">Automation, Open Source, Problem Solving</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- 01. ABOUT & MINDSET -->
+    <section id="about" class="section-wrapper section-divider">
+      <div id="about-root" class="about-grid"></div>
     </section>
 
-
-    <!-- SELECTED WORK / PROJECTS SECTION -->
-    <section id="work" class="section-wrapper">
-      <div class="editorial-huge-watermark" style="top: 2rem; left: 0;">WORK</div>
-
-      <div class="projects-header-block reveal-fade-up">
+    <!-- 02. TECH STACK & SKILL CONSTELLATION -->
+    <section id="stack" class="section-wrapper section-divider">
+      <div class="section-head-split" data-reveal>
         <div>
           <div class="section-eyebrow">
-            <span class="eyebrow-index">[ 02 / SELECTED WORK ]</span>
-            <span>VERIFIED REPOSITORY CASE STUDIES (05)</span>
+            <span class="eyebrow-index">[ 02 / TECH STACK ]</span>
+            <span>EVIDENCE-BACKED ENGINEERING CAPABILITIES</span>
           </div>
-          <h2 class="editorial-section-title">BUILT FOR THE REAL WORLD.</h2>
+          <h2 class="section-title">Languages, Frameworks &amp; Tools.</h2>
         </div>
-        <p class="section-lead" style="max-width: 480px;">
-          Real projects crafted with Python, Tkinter, MySQL, Pillow, and web standards. Test them live inside the interactive mockups.
-        </p>
+        <p class="section-lead">Select a category or click any technology node to inspect the exact public repositories where it is used.</p>
       </div>
-
-      <div class="projects-showcase-list">
-
-      </div>
+      <div id="skills-root"></div>
     </section>
 
-    <!-- TECH STACK SECTION (Obsidian Dark) -->
-    <section id="stack" class="section-wrapper is-full-width section-dark-bg">
-      <div style="max-width: var(--container-max); margin: 0 auto; padding: var(--section-pad-y) var(--container-pad);">
-        <div class="editorial-huge-watermark is-inverse" style="top: 2rem; right: 0;">STACK</div>
-
-        <div class="stack-section-inner">
-          <div class="reveal-fade-up">
-            <div class="section-eyebrow is-inverse">
-              <span class="eyebrow-index">[ 03 / CAPABILITIES ]</span>
-              <span>HONEST TECHNICAL TOOLKIT</span>
-            </div>
-            <h2 class="editorial-section-title is-inverse">TECHNOLOGY STACK.</h2>
-            <p class="section-lead is-inverse" style="margin-top: 1rem;">
-              Categorized by genuine capability — strictly reflecting technologies used in actual projects and active research.
-            </p>
-          </div>
-
-          <div class="stack-categories-grid">
-            <!-- Category 1 -->
-            <div class="stack-category-card reveal-fade-up">
-              <div class="stack-category-header">
-                <span class="stack-category-title">Core &amp; Languages</span>
-                <span class="stack-tier-pill tier-primary">PRIMARY</span>
-              </div>
-              <div class="stack-items-list">
-                <span class="stack-pill-item" data-cursor="SKILL">🐍 Python</span>
-                <span class="stack-pill-item" data-cursor="SKILL">⚙️ C Programming</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🌐 HTML5</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🎨 CSS3</span>
-                <span class="stack-pill-item" data-cursor="SKILL">⚡ JavaScript</span>
-              </div>
-            </div>
-
-            <!-- Category 2 -->
-            <div class="stack-category-card reveal-fade-up">
-              <div class="stack-category-header">
-                <span class="stack-category-title">Libraries &amp; GUI</span>
-                <span class="stack-tier-pill tier-working">WORKING WITH</span>
-              </div>
-              <div class="stack-items-list">
-                <span class="stack-pill-item" data-cursor="SKILL">🖥️ Tkinter Desktop GUI</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🔢 NumPy</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🖼️ Pillow (PIL)</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🔌 mysql-connector-python</span>
-              </div>
-            </div>
-
-            <!-- Category 3 -->
-            <div class="stack-category-card reveal-fade-up">
-              <div class="stack-category-header">
-                <span class="stack-category-title">Database &amp; Storage</span>
-                <span class="stack-tier-pill tier-primary">PRIMARY</span>
-              </div>
-              <div class="stack-items-list">
-                <span class="stack-pill-item" data-cursor="SKILL">🐬 MySQL</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🗄️ Relational Schemas</span>
-                <span class="stack-pill-item" data-cursor="SKILL">📜 SQL Querying</span>
-              </div>
-            </div>
-
-            <!-- Category 4 -->
-            <div class="stack-category-card reveal-fade-up">
-              <div class="stack-category-header">
-                <span class="stack-category-title">Developer Tools</span>
-                <span class="stack-tier-pill tier-primary">PRIMARY</span>
-              </div>
-              <div class="stack-items-list">
-                <span class="stack-pill-item" data-cursor="SKILL">🌿 Git Version Control</span>
-                <span class="stack-pill-item" data-cursor="SKILL">🐙 GitHub</span>
-                <span class="stack-pill-item" data-cursor="SKILL">💻 VS Code</span>
-                <span class="stack-pill-item" data-cursor="SKILL">⌨️ Windows Terminal</span>
-              </div>
-            </div>
-
-            <!-- Category 5 -->
-            <div class="stack-category-card reveal-fade-up" style="border-color: rgba(0, 145, 255, 0.3);">
-              <div class="stack-category-header">
-                <span class="stack-category-title">Active Research &amp; Learning</span>
-                <span class="stack-tier-pill tier-exploring">EXPLORING / LEARNING</span>
-              </div>
-              <div class="stack-items-list">
-                <span class="stack-pill-item" data-cursor="LEARNING">🧠 Data Structures &amp; Algorithms</span>
-                <span class="stack-pill-item" data-cursor="LEARNING">🤖 Machine Learning Fundamentals</span>
-                <span class="stack-pill-item" data-cursor="LEARNING">🔬 Artificial Intelligence Systems</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- SERVICES / WHAT I BUILD -->
-    <section id="services" class="section-wrapper">
-      <div class="editorial-huge-watermark" style="top: 2rem; left: 0;">BUILD</div>
-
-      <div class="reveal-fade-up" style="margin-bottom: 3.5rem;">
-        <div class="section-eyebrow">
-          <span class="eyebrow-index">[ 04 / DISCIPLINES ]</span>
-          <span>AREAS OF DEVELOPMENT</span>
-        </div>
-        <h2 class="editorial-section-title">WHAT I BUILD.</h2>
-      </div>
-
-      <div class="services-list">
-        <div class="service-row reveal-fade-up" data-cursor="VIEW">
-          <span class="service-number">01</span>
-          <h3 class="service-title">PYTHON DEVELOPMENT</h3>
-          <p class="service-desc">Crafting modular scripts, data manipulation workflows, backend logic, and structured problem solving with Python.</p>
-          <div class="service-arrow-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </div>
-        </div>
-
-        <div class="service-row reveal-fade-up" data-cursor="VIEW">
-          <span class="service-number">02</span>
-          <h3 class="service-title">DESKTOP APPLICATIONS</h3>
-          <p class="service-desc">Engineering full-fledged GUI desktop software with Tkinter, local state management, and MySQL database integration.</p>
-          <div class="service-arrow-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </div>
-        </div>
-
-        <div class="service-row reveal-fade-up" data-cursor="VIEW">
-          <span class="service-number">03</span>
-          <h3 class="service-title">AUTOMATION &amp; TOOLING</h3>
-          <p class="service-desc">Building image manipulation utilities, file parsers, analytical report generators, and productivity tools.</p>
-          <div class="service-arrow-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </div>
-        </div>
-
-        <div class="service-row reveal-fade-up" data-cursor="VIEW">
-          <span class="service-number">04</span>
-          <h3 class="service-title">SECURE DATA SYSTEMS</h3>
-          <p class="service-desc">Developing custom cryptographic routines, ASCII transformations, time-sensitive OTP verification, and relational database integrity.</p>
-          <div class="service-arrow-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </div>
-        </div>
-
-        <div class="service-row reveal-fade-up" data-cursor="VIEW">
-          <span class="service-number">05</span>
-          <h3 class="service-title">AI &amp; ML EXPLORATION</h3>
-          <p class="service-desc">Deepening foundational knowledge in machine learning mathematics, NumPy matrix computations, and intelligent system architectures.</p>
-          <div class="service-arrow-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- LEARNING JOURNEY -->
-    <section id="journey" class="section-wrapper">
-      <div class="editorial-huge-watermark" style="top: 2rem; right: 0;">JOURNEY</div>
-
-      <div class="reveal-fade-up">
-        <div class="section-eyebrow">
-          <span class="eyebrow-index">[ 05 / MILESTONES ]</span>
-          <span>PROGRESSION &amp; ROADMAP</span>
-        </div>
-        <h2 class="editorial-section-title">LEARNING JOURNEY.</h2>
-        <p class="section-lead" style="margin-top: 1rem;">
-          A transparent overview of academic foundations, completed engineering milestones, and forward-looking research goals.
-        </p>
-      </div>
-
-      <div class="journey-roadmap">
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">01</span>
-            <span class="journey-status-tag">ACADEMIC FOUNDATION</span>
-          </div>
-          <h4 class="journey-card-title">B.Tech Computer Science &amp; Engineering</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Enrolled at R.D. Engineering College, building strong computer science principles, discrete mathematics, and object-oriented programming.
-          </p>
-        </div>
-
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">02</span>
-            <span class="journey-status-tag">SPECIALIZATION</span>
-          </div>
-          <h4 class="journey-card-title">Python &amp; Procedural Logic</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Gaining practical competence in Python, writing maintainable modules, automation scripts, and custom data processing workflows.
-          </p>
-        </div>
-
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">03</span>
-            <span class="journey-status-tag">COMPLETED APPS</span>
-          </div>
-          <h4 class="journey-card-title">Desktop GUIs &amp; MySQL</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Engineered full desktop applications (Medicine Reminder, Image Toolkit, Encryption System) with Tkinter and relational MySQL storage.
-          </p>
-        </div>
-
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">04</span>
-            <span class="journey-status-tag">ACTIVE FOCUS</span>
-          </div>
-          <h4 class="journey-card-title">Data Structures &amp; Algorithms</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Practicing algorithmic problem solving, time &amp; space complexity optimization, tree/graph traversals, and dynamic programming.
-          </p>
-        </div>
-
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">05</span>
-            <span class="journey-status-tag" style="background: var(--accent-lime); color: #FFFFFF; font-weight: 800;">CURRENT TARGET</span>
-          </div>
-          <h4 class="journey-card-title">Machine Learning Fundamentals</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Exploring statistical learning theory, linear algebra for ML, data preprocessing pipelines, and high-speed array operations with NumPy.
-          </p>
-        </div>
-
-        <div class="journey-milestone-card reveal-fade-up">
-          <div class="journey-card-top">
-            <span class="journey-step-num">06</span>
-            <span class="journey-status-tag">VISION</span>
-          </div>
-          <h4 class="journey-card-title">Artificial Intelligence Engineering</h4>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
-            Aspiring to design production-grade intelligent systems and actively contribute to global open-source software projects.
-          </p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- GITHUB & OPEN SOURCE HUB (Dark Section) -->
-    <section id="github" class="section-wrapper is-full-width section-dark-bg">
-      <div style="max-width: var(--container-max); margin: 0 auto; padding: var(--section-pad-y) var(--container-pad);">
-        <div class="editorial-huge-watermark is-inverse" style="top: 2rem; left: 0;">CODE</div>
-
-        <div class="github-hub-card reveal-fade-up">
-          <div class="github-hub-header">
-            <div>
-              <div class="section-eyebrow is-inverse">
-                <span class="eyebrow-index">[ 06 / OPEN SOURCE ]</span>
-                <span>GITHUB REPOSITORY ARCHIVE</span>
-              </div>
-              <h2 class="editorial-section-title is-inverse" style="margin-top: 0.5rem;">CODE. BUILD. COMMIT. REPEAT.</h2>
-              <p class="section-lead is-inverse" style="margin-top: 0.85rem;">
-                Explore all verified public repositories maintained by Daksh Sharma under <code>@dakshcrafts</code>.
-              </p>
-            </div>
-
-            <a href="https://github.com/dakshcrafts" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-lime" data-cursor="GITHUB">
-              <span>VIEW GITHUB PROFILE</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </a>
-          </div>
-
-          <!-- Public Repositories Grid -->
-          <div class="repos-archive-grid">
-            <a href="https://github.com/dakshcrafts/medicine-reminder-python" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 medicine-reminder-python</span>
-                <span class="mono-tag is-lime" style="font-size: 0.6rem;">Python</span>
-              </div>
-              <p class="repo-card-desc">Python desktop application to manage medicines and timed reminders with MySQL database.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/image-processing-toolkit" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 image-processing-toolkit</span>
-                <span class="mono-tag is-lime" style="font-size: 0.6rem;">Python</span>
-              </div>
-              <p class="repo-card-desc">Interactive GUI image processing toolkit using Tkinter, Pillow/PIL, and NumPy.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/encryption-decryption-python" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 encryption-decryption-python</span>
-                <span class="mono-tag is-lime" style="font-size: 0.6rem;">Python</span>
-              </div>
-              <p class="repo-card-desc">Cryptographic system with custom ASCII transforms, OTP verification, and MySQL integration.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/student-result-analyzer" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 student-result-analyzer</span>
-                <span class="mono-tag is-lime" style="font-size: 0.6rem;">Python</span>
-              </div>
-              <p class="repo-card-desc">Academic dataset analysis tool in Python for student score metrics and grade distribution.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/Payment-Foam" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 Payment-Foam</span>
-                <span class="mono-tag" style="font-size: 0.6rem; background: rgba(255,255,255,0.1); color:#FFF;">HTML/CSS</span>
-              </div>
-              <p class="repo-card-desc">A clean responsive payment form webpage for checkout and card details entry.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/dakshcrafts" target="_blank" rel="noopener noreferrer" class="repo-mini-card" data-cursor="OPEN">
-              <div class="repo-card-name">
-                <span>📁 dakshcrafts</span>
-                <span class="mono-tag" style="font-size: 0.6rem; background: rgba(255,255,255,0.1); color:#FFF;">Config</span>
-              </div>
-              <p class="repo-card-desc">Daksh Sharma GitHub profile overview and personal markdown portfolio repository.</p>
-            </a>
-
-            <a href="https://github.com/dakshcrafts/github-readme-stats" target="_blank" rel="noopener noreferrer" class="repo-mini-card is-fork" data-cursor="FORK">
-              <div class="repo-card-name">
-                <span>🍴 github-readme-stats</span>
-                <span class="mono-tag" style="font-size: 0.6rem; background: rgba(255,255,255,0.06); color:#888;">Fork</span>
-              </div>
-              <p class="repo-card-desc">Dynamically generated GitHub stats for readmes (Forked from anuraghazra/github-readme-stats).</p>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- CONTACT & CONNECT SECTION -->
-    <section id="contact" class="section-wrapper">
-      <div class="contact-section-inner">
-        <div class="reveal-fade-up">
+    <!-- 03. FLAGSHIP & HORIZONTAL PROJECTS SHOWCASE -->
+    <section id="work" class="section-wrapper section-divider">
+      <div class="section-head-split" data-reveal>
+        <div>
           <div class="section-eyebrow">
-            <span class="eyebrow-index">[ 07 / CONNECT ]</span>
-            <span>OPEN FOR OPPORTUNITIES</span>
+            <span class="eyebrow-index">[ 03 / SELECTED WORK ]</span>
+            <span>GENUINE SCREENSHOTS, CASE STUDIES &amp; PAYMENT-FOAM REPLICA</span>
           </div>
-          <h2 class="contact-headline">LET'S BUILD<br>SOMETHING.</h2>
-          <p class="section-lead" style="margin-top: 1.5rem;">
-            Have an idea, project, collaboration, or want to discuss Python, Data Structures, or AI? Connect through any verified channel below.
-          </p>
+          <h2 class="section-title">Software, Hardware &amp; Systems.</h2>
         </div>
-
-        <div class="social-links-grid reveal-fade-up">
-          <!-- GitHub -->
-          <a href="https://github.com/dakshcrafts" target="_blank" rel="noopener noreferrer" class="social-connect-card" data-cursor="VISIT">
-            <div class="social-card-left">
-              <span class="social-network-name">GitHub</span>
-              <span class="social-handle-text">dakshcrafts</span>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-
-          <!-- LinkedIn -->
-          <a href="https://linkedin.com/in/dakshcrafts" target="_blank" rel="noopener noreferrer" class="social-connect-card" data-cursor="VISIT">
-            <div class="social-card-left">
-              <span class="social-network-name">LinkedIn</span>
-              <span class="social-handle-text">Daksh Sharma</span>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-
-          <!-- Instagram -->
-          <a href="https://instagram.com/dakshcrafts" target="_blank" rel="noopener noreferrer" class="social-connect-card" data-cursor="VISIT">
-            <div class="social-card-left">
-              <span class="social-network-name">Instagram</span>
-              <span class="social-handle-text">@dakshcrafts</span>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-
-          <!-- X (Twitter) -->
-          <a href="https://x.com/dakshcrafts" target="_blank" rel="noopener noreferrer" class="social-connect-card" data-cursor="VISIT">
-            <div class="social-card-left">
-              <span class="social-network-name">X (Twitter)</span>
-              <span class="social-handle-text">@dakshcrafts</span>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-
-          <!-- YouTube -->
-          <a href="https://youtube.com/@dakshcrafts" target="_blank" rel="noopener noreferrer" class="social-connect-card" data-cursor="VISIT">
-            <div class="social-card-left">
-              <span class="social-network-name">YouTube</span>
-              <span class="social-handle-text">@dakshcrafts</span>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-          </a>
-        </div>
-
-        <div class="reveal-fade-up" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-          <button class="btn-magnetic btn-outline" data-copy="dakshcrafts" data-cursor="COPY">
-            <span>COPY GITHUB USERNAME</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          </button>
-        </div>
+        <p class="section-lead">Flagship reconciliation platform FinRecon AI followed by a horizontal showcase of verified repositories and a source-accurate Payment-Foam preview.</p>
       </div>
+      <div id="projects-root"></div>
     </section>
 
+    <!-- 04. GITHUB ACTIVITY & VERIFIED STATS -->
+    <section id="github" class="section-wrapper section-divider">
+      <div id="github-root" class="github-shell"></div>
+    </section>
+
+    <!-- 05. CREDENTIALS & 3D CERTIFICATE GALLERY -->
+    <section id="certificates" class="section-wrapper section-divider">
+      <div class="section-head-split" data-reveal>
+        <div>
+          <div class="section-eyebrow">
+            <span class="eyebrow-index">[ 05 / CREDENTIALS ]</span>
+            <span>CLOUD BADGES &amp; 3D CERTIFICATE GALLERY</span>
+          </div>
+          <h2 class="section-title">Hackathons, Cloud &amp; Achievements.</h2>
+        </div>
+        <p class="section-lead">Verified Google Cloud Arcade milestones, AWS Builder profile, competitive programming profiles, and scrollable 3D certificate gallery.</p>
+      </div>
+      <div id="credentials-root"></div>
+      <div id="cert-gallery-shell"></div>
+    </section>
+
+    <!-- 06. GIT-BRANCH DEVELOPER JOURNEY -->
+    <section id="journey" class="section-wrapper section-divider">
+      <div class="section-head" data-reveal>
+        <div class="section-eyebrow">
+          <span class="eyebrow-index">[ 06 / JOURNEY ]</span>
+          <span>GIT BRANCH PROGRESSION</span>
+        </div>
+        <h2 class="section-title">Milestones &amp; Learning Roadmap.</h2>
+        <p class="section-lead">Clear separation between shipped projects, active study, and forward-looking engineering goals.</p>
+      </div>
+      <div id="journey-root"></div>
+    </section>
+
+    <!-- 07. DEDICATED RESUME DOCUMENT SECTION -->
+    <section id="resume" class="section-wrapper section-divider">
+      <div id="resume-root"></div>
+    </section>
+
+    <!-- 08. CONTACT -->
+    <section id="contact" class="section-wrapper section-divider">
+      <div id="contact-root"></div>
+    </section>
   </main>
 
-
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="footer-top-row">
-      <div>
-        <div class="brand-logo" style="font-size: 1.8rem;">
-          <span>DAKSHU</span>
-          <span class="brand-dot"></span>
-        </div>
-        <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.85rem;">
-          Daksh Sharma — Python Developer &amp; Aspiring AI Engineer
-        </p>
-      </div>
-
-      <div style="display: flex; gap: 2.5rem; flex-wrap: wrap;">
-        <div>
-          <span class="section-eyebrow" style="font-size: 0.65rem;">LOCATION</span>
-          <p style="font-size: 0.85rem; font-weight: 600; margin-top: 0.35rem;">Delhi, India</p>
-        </div>
-        <div>
-          <span class="section-eyebrow" style="font-size: 0.65rem;">LOCAL TIME</span>
-          <p class="delhi-live-clock" style="font-size: 0.85rem; font-weight: 600; font-family: var(--font-mono); margin-top: 0.35rem;">--:--:-- IST</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom-row">
-      <div>
-        <span>&copy; <span class="current-year-display">2026</span> DAKSH SHARMA (DAKSHU). ALL RIGHTS RESERVED.</span>
-      </div>
-      <div>
-        <span class="section-eyebrow">
-          <span class="eyebrow-pip"></span>
-          <span>LEARN · BUILD · IMPROVE · REPEAT</span>
-        </span>
-      </div>
-    </div>
+    <div id="footer-root" class="footer-inner"></div>
   </footer>
 
-
-  <!-- Interactive Back to Top Widget -->
-  <button class="back-to-top-btn" aria-label="Back to Top" title="Back to Top" data-cursor="TOP">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
   </button>
 
-
-  <!-- Medicine Reminder Alarm Popup Simulation -->
-  <div id="medicine-alarm-modal" class="toast-notification" style="bottom: 3.5rem; transform: translateX(-50%) scale(0.95); width: min(420px, 90vw); flex-direction: column; align-items: flex-start; gap: 0.85rem; padding: 1.25rem; border-radius: var(--radius-md); background: #0E0E10; border: 1.5px solid var(--accent-lime);">
-    <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-      <div style="display: flex; align-items: center; gap: 0.5rem;">
-        <span class="eyebrow-pip"></span>
-        <strong style="color: var(--accent-lime); font-family: var(--font-mono); font-size: 0.8rem;">⏰ MEDICINE REMINDER ALARM</strong>
+  <!-- Case Study Modal -->
+  <div id="case-study-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cs-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="cs-modal-eyebrow" class="section-eyebrow"></span>
+          <h2 id="cs-modal-title" style="font-family:var(--font-display);font-size:1.3rem;margin-top:0.2rem;"></h2>
+        </div>
+        <button type="button" id="cs-modal-close" class="icon-btn" aria-label="Close case study">&times;</button>
       </div>
-      <span class="mono-tag is-lime" style="font-size: 0.6rem;">SCHEDULED</span>
-    </div>
-    <div style="font-size: 0.85rem; color: #FFFFFF;">
-      Time for <strong>Paracetamol (650mg)</strong>. Take 1 tablet after food with water.
-    </div>
-    <div style="display: flex; gap: 0.5rem; width: 100%; margin-top: 0.25rem;">
-      <button id="alarm-take-btn" class="btn-magnetic btn-lime" style="padding: 0.45rem 0.9rem; font-size: 0.75rem; flex: 1;">Mark as Taken</button>
-      <button id="alarm-dismiss-btn" class="btn-magnetic btn-outline is-dark" style="padding: 0.45rem 0.9rem; font-size: 0.75rem; flex: 1;">Snooze (10m)</button>
+      <div id="cs-modal-body" class="modal-body"></div>
+      <div id="cs-modal-footer" class="modal-footer"></div>
     </div>
   </div>
 
-
-  <!-- Toast Notification System -->
-  <div class="toast-notification" role="alert" aria-live="polite">
-    <span class="toast-pip"></span>
-    <span class="toast-text">Notification message</span>
+  <!-- Payment-Foam Expanded Interactive Modal -->
+  <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">SOURCE-ACCURATE REPLICA · Payment_Foam.html + payment.css</span>
+          <h2 id="payment-modal-title" style="font-family:var(--font-display);font-size:1.25rem;margin-top:0.2rem;">Payment-Foam Interactive Form</h2>
+        </div>
+        <button type="button" id="payment-modal-close" class="icon-btn" aria-label="Close Payment-Foam preview">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:0;background:#ffffff;">
+        <iframe id="payment-modal-iframe" title="Expanded Payment-Foam Interactive Form Preview" style="width:100%;height:70vh;border:0;display:block;"></iframe>
+      </div>
+      <div class="modal-footer">
+        <span class="font-mono" style="font-size:0.74rem;color:var(--text-secondary);">Static HTML5 validation replica — no payment backend connected.</span>
+        <a href="https://github.com/dakshcrafts/Payment-Foam" target="_blank" rel="noopener noreferrer" class="btn btn-ember btn-sm">Inspect Source on GitHub ↗</a>
+      </div>
+    </div>
   </div>
 
+  <!-- Certificate Lightbox Modal -->
+  <div id="cert-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="cert-modal-title" style="font-family:var(--font-display);font-size:1.15rem;">Certificate Preview</h2>
+        <button type="button" id="cert-modal-close" class="icon-btn" aria-label="Close certificate preview">&times;</button>
+      </div>
+      <div class="modal-body" style="align-items:center;background:var(--bg-code);">
+        <img id="cert-modal-img" src="" alt="" style="max-height:66vh;border-radius:var(--radius-sm);object-fit:contain;">
+      </div>
+      <div class="modal-footer">
+        <span id="cert-modal-meta" class="font-mono" style="font-size:0.76rem;color:var(--text-secondary);"></span>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a id="cert-modal-verify" class="btn btn-surface btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>Verify Credential ↗</a>
+          <a id="cert-modal-download" class="btn btn-ember btn-sm" href="#" download>Download Image</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <!-- JavaScript Application Entry -->
+  <!-- Toast Notification -->
+  <div class="toast-notification" role="status" aria-live="polite">
+    <span class="toast-pip" aria-hidden="true"></span>
+    <span class="toast-text">Notification</span>
+  </div>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
